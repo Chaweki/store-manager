@@ -1,5 +1,7 @@
 # Store Manager
 
+[![CI](https://github.com/Chaweki/store-manager/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Chaweki/store-manager/actions/workflows/ci.yml)
+
 A back office for a small jewellery boutique: pieces, prices calculated from gold
 rates, collections, photos and publication, with a minimal public catalogue that
 shows only what has been published. The Manager interface is in English, French
@@ -132,20 +134,23 @@ and `npm run start:catalogue`. Details and troubleshooting are in
 | `npm run test:e2e` | browser tests (Playwright, Chrome) against a disposable database |
 | `npm run check:public` | the repository's confidentiality and secret-pattern check |
 
-Results of the last local runs, on Windows 11 and in a Linux container:
+The CI workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on
+GitHub Actions (Ubuntu, Node.js 24) and uses no secrets. All five of its jobs pass:
 
-- **Unit tests:** 1,880 tests. On Linux all pass. On Windows 1,868 pass and 12
-  are skipped: file-permission tests that need POSIX file modes.
-- **Integration tests:** 8 suites and 200 tests, all passing on both
-  PostgreSQL 16 and PostgreSQL 17.
-- **Browser tests:** 73 tests in 27 files, Chrome. Against production builds
-  of the Manager and the catalogue (`--lane-storefront --lane-manager-production`,
-  PostgreSQL 17): 67 passed, and the 6 live-store tests were skipped because
-  they run in their own lane. The live-store lane (`--lane-store-mode=live`):
-  6 passed, and the 1 demonstration-only test was skipped.
+- **Type-check, lint, unit tests, build:** 1,894 unit tests, all passing, the
+  confidentiality check and the production build. On Windows, 12 of the unit
+  tests are skipped: file-permission tests that need POSIX file modes.
+- **Integration (PostgreSQL 16)** and **Integration (PostgreSQL 17):** 8 suites
+  and 200 tests on each version, all passing.
+- **Browser workflows:** 67 tests passed against production builds of the
+  Manager and the catalogue (`--lane-storefront --lane-manager-production`).
+- **Browser workflows, live store mode:** 6 tests passed in the live-store lane
+  (`--lane-storefront --lane-store-mode=live`).
 
-The CI workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) uses
-no secrets. It has not yet run on a hosted runner.
+The browser suite has 73 tests in 27 files (Chrome, against a disposable
+PostgreSQL 17 database). Each browser lane skips only the tests written for the
+other store mode: the 6 live-store tests in the production lane, and the 1
+demonstration-only test in the live-store lane. Together the lanes run all 73.
 
 ## Documentation
 

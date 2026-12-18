@@ -1,0 +1,190 @@
+/* The exchange-rates and price-rounding pages. */
+/* --v2-* tokens only: the dark theme comes with them. Logical properties only: the same rules mirror in Arabic. Main
+   column and side panels from 1024 px; one column below, the shell's drawer at 768 px; below 768 px the source cards
+   take their narrow order, the types panel is left out, and every reference dialog becomes a bottom sheet. Touch targets are 44 px on coarse pointers and narrow screens. */
+
+.v2-ref { display:grid; gap:var(--v2-space-xl); min-width:0; }
+.v2-ref__head { display:flex; align-items:flex-end; justify-content:space-between; gap:var(--v2-space-xl); }
+.v2-ref__titles { display:grid; gap:var(--v2-space-xs); min-width:0; }
+.v2-ref .v2-ref__title { margin:0; font:var(--v2-type-page); letter-spacing:var(--v2-tracking-tight); color:var(--v2-ink); }
+.v2-ref__lead { margin:0; max-width:80ch; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-ref__head > .v2-button { flex:none; }
+.v2-ref__status:empty { display:none; }
+
+.v2-ref__layout { display:grid; grid-template-columns:minmax(0, 1fr) 360px; gap:var(--v2-space-lg); align-items:start; }
+.v2-ref__main, .v2-ref__aside { display:grid; gap:var(--v2-space-lg); min-width:0; }
+.v2-ref__panel { display:grid; gap:var(--v2-space-md); }
+.v2-ref .v2-ref__panel-title { margin:0; font:var(--v2-type-block); color:var(--v2-ink); }
+.v2-ref__aside-list { display:grid; gap:var(--v2-space-md); margin:0; padding:0; list-style:none; }
+.v2-ref__aside-item { display:grid; grid-template-columns:18px minmax(0, 1fr); gap:var(--v2-space-md); align-items:start; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-ref__aside-item > .v2-icon { margin-top:2px; color:var(--v2-gold); }
+.v2-ref__text { margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-ref__meta { margin:0; font:400 13px/1.45 var(--v2-font-ui); color:var(--v2-ink-2); overflow-wrap:anywhere; }
+
+/* ---- A rate source */
+.v2-ref__source { display:grid; overflow:hidden; border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); }
+.v2-ref__source[data-deactivated] { background:var(--v2-surface-2); }
+.v2-ref__source[data-deactivated] .v2-ref__source-name, .v2-ref__source[data-deactivated] .v2-ref__rate-value { color:var(--v2-ink-2); }
+.v2-ref__source-head { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--v2-space-lg); padding:var(--v2-space-lg) var(--v2-space-xl); }
+.v2-ref__source-titles { display:grid; gap:var(--v2-space-xs); min-width:0; }
+.v2-ref__source-line { display:flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-sm); }
+.v2-ref .v2-ref__source-name { margin:0; font:400 22px/1.2 var(--v2-font-display); color:var(--v2-ink); overflow-wrap:anywhere; }
+/* From 768 px a card's title is in the interface face (here and on « Cours de l’or »); below, the serif face. */
+@media (min-width:768px) {
+  .v2-ref .v2-ref__source-name { font:600 18px/1.3 var(--v2-font-ui); }
+}
+.v2-ref__kind { display:inline-flex; align-items:center; height:24px; padding:0 var(--v2-space-sm); border-radius:var(--v2-radius-s); background:var(--v2-neutral-wash); color:var(--v2-ink-2); font:500 12px/1 var(--v2-font-ui); white-space:nowrap; }
+.v2-ref__add-rate { flex:none; }
+.v2-ref__add-rate--narrow { display:none; }
+
+.v2-ref__rates { display:grid; margin:0; padding:0; list-style:none; }
+.v2-ref__rate { display:flex; align-items:center; justify-content:space-between; gap:var(--v2-space-lg); padding:var(--v2-space-md) var(--v2-space-xl); border-top:1px solid var(--v2-line); }
+.v2-ref__source[data-deactivated] .v2-ref__rate { background:var(--v2-surface); }
+.v2-ref__rate-main { display:grid; gap:2px; min-width:0; }
+.v2-ref__pair { display:none; margin:0; font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-ref__rate-value { margin:0; font:600 16px/1.35 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-ref__rate-actions { display:flex; flex:none; align-items:center; gap:var(--v2-space-md); }
+.v2-ref__empty { margin:0; padding:var(--v2-space-md) var(--v2-space-xl); border-top:1px solid var(--v2-line); font:var(--v2-type-body); color:var(--v2-ink-2); }
+
+.v2-ref__source-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--v2-space-sm) var(--v2-space-lg); padding:var(--v2-space-md) var(--v2-space-xl); border-top:1px solid var(--v2-line); background:var(--v2-surface-2); }
+.v2-ref__foot-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-sm); }
+/* The usage line takes the room left, so « Désactiver la source » stays on its right, not on a line of its own. */
+/* The visible label, « Désactiver la source » from 768 px, « Désactiver » below. */
+.v2-ref__label-narrow { display:none; }
+@media (min-width:768px) {
+  .v2-ref__source-foot > .v2-ref__meta { flex:1 1 16rem; }
+  .v2-ref__foot-actions { flex:none; }
+}
+.v2-ref .v2-ref__deactivate { color:var(--v2-danger); }
+.v2-ref .v2-ref__deactivate:hover { background:var(--v2-danger-wash); color:var(--v2-danger); }
+
+/* ---- The reference dialogs */
+.v2-dialog.v2-ref__dialog { width:min(560px, calc(100% - 2 * var(--v2-space-lg))); }
+.v2-ref__form, .v2-ref__review { display:grid; gap:var(--v2-space-lg); min-width:0; }
+.v2-ref__review:focus, .v2-ref__problem:focus { outline:none; }
+.v2-ref__review:focus-visible, .v2-ref__problem:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-ref__kinds { display:grid; gap:var(--v2-space-sm); }
+.v2-ref__kind-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--v2-space-md); }
+.v2-ref__kind-grid > .v2-choice-group__legend { grid-column:1 / -1; }
+.v2-ref__kind-grid .v2-choice { padding:var(--v2-space-md); }
+.v2-ref__kinds[data-invalid] .v2-choice { border-color:var(--v2-danger); }
+.v2-ref__group-error, .v2-ref__form-error { color:var(--v2-danger); }
+
+.v2-ref__password .v2-field__box { padding-inline-end:0; }
+.v2-ref__reveal { display:inline-flex; flex:none; align-items:center; justify-content:center; align-self:stretch; min-width:var(--v2-control-h); margin:0; padding:0; border:0; border-radius:0 var(--v2-radius-s) var(--v2-radius-s) 0; background:transparent; color:var(--v2-ink-2); cursor:pointer; }
+.v2-ref__reveal:dir(rtl) { border-radius:var(--v2-radius-s) 0 0 var(--v2-radius-s); }
+.v2-ref__reveal:hover, .v2-ref__reveal[aria-pressed='true'] { color:var(--v2-ink); }
+.v2-ref__reveal:focus-visible { outline:var(--v2-focus-ring); outline-offset:calc(-1 * var(--v2-focus-offset)); }
+
+.v2-ref__oldnew { display:grid; grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); gap:var(--v2-space-md); align-items:center; padding:var(--v2-space-md) var(--v2-space-lg); border-radius:var(--v2-radius-m); background:var(--v2-surface-2); }
+.v2-ref__oldnew-side { display:grid; gap:2px; min-width:0; }
+.v2-ref__oldnew-label { font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-ref__oldnew-old { font:400 15px/1.35 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-ref__oldnew-new { font:600 15px/1.35 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-ref__oldnew-arrow { color:var(--v2-ink-2); }
+.v2-ref__changes { display:grid; gap:var(--v2-space-sm); }
+.v2-ref__changes p { margin:0; font:var(--v2-type-body); color:var(--v2-ink); }
+.v2-ref .v2-ref__changes-title, .v2-ref__dialog .v2-ref__changes-title { margin:0; font:var(--v2-type-block); color:var(--v2-ink); }
+
+
+.v2-ref__pair-fields { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--v2-space-md); }
+.v2-ref__current, .v2-ref__preview { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--v2-space-md); padding:var(--v2-space-md) var(--v2-space-lg); border-radius:var(--v2-radius-m); background:var(--v2-surface-2); }
+.v2-ref__preview { flex-direction:column; gap:var(--v2-space-xs); background:var(--v2-gold-wash); }
+.v2-ref__current-text { display:grid; gap:2px; min-width:0; }
+.v2-ref__current-label { font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-ref__preview-value { font:400 24px/1.2 var(--v2-font-display); color:var(--v2-ink); }
+.v2-ref__rate-prefix { flex:none; color:var(--v2-ink-2); font:500 14px/1 var(--v2-font-ui); white-space:nowrap; }
+
+/* ---- « Arrondi des prix » */
+.v2-ref__rounding { display:grid; gap:var(--v2-space-lg); min-width:0; }
+.v2-ref__rounding-head { display:flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-sm); }
+.v2-ref__code { display:inline-flex; align-items:center; height:24px; padding:0 var(--v2-space-sm); border:1px solid var(--v2-line-strong); border-radius:var(--v2-radius-s); font:600 12px/1 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-ref__modes { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--v2-space-md); }
+.v2-ref__modes > .v2-choice-group__legend { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+.v2-ref__step-row { display:flex; flex-wrap:wrap; align-items:flex-start; gap:var(--v2-space-md) var(--v2-space-lg); }
+.v2-ref__step-row > .v2-field { flex:1 1 260px; min-width:0; }
+.v2-ref__picks { display:flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-sm); padding-top:26px; }
+.v2-ref__picks-label { font:var(--v2-type-label); color:var(--v2-ink-2); }
+.v2-ref .v2-ref__pick { padding:0 var(--v2-space-md); }
+.v2-ref .v2-ref__pick[aria-pressed='true'] { border-color:var(--v2-ink); box-shadow:inset 0 0 0 1px var(--v2-ink); }
+.v2-ref__example { display:grid; gap:var(--v2-space-sm); padding:var(--v2-space-lg); border-radius:var(--v2-radius-m); background:var(--v2-gold-wash); }
+.v2-ref .v2-ref__example-title { margin:0; font:var(--v2-type-label); color:var(--v2-ink); }
+.v2-ref__example-figures { display:flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-md); margin:0; font:400 24px/1.2 var(--v2-font-display); }
+.v2-ref__example-before { color:var(--v2-ink-2); }
+.v2-ref__example-after { color:var(--v2-ink); }
+.v2-ref__example .v2-ref__text { color:var(--v2-ink); }
+.v2-ref__actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--v2-space-md); }
+.v2-ref__rule { margin:0; font:400 24px/1.25 var(--v2-font-display); color:var(--v2-ink); }
+
+.v2-ref__history { border-top:1px solid var(--v2-line); padding-top:var(--v2-space-sm); }
+.v2-ref__history-summary { display:flex; align-items:center; gap:var(--v2-space-sm); min-height:36px; font:600 14px/1.3 var(--v2-font-ui); color:var(--v2-ink); cursor:pointer; list-style:none; }
+.v2-ref__history-summary::-webkit-details-marker { display:none; }
+.v2-ref__history-summary:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); border-radius:var(--v2-radius-s); }
+.v2-ref__history[open] .v2-ref__history-caret { transform:rotate(90deg); }
+.v2-ref__history[open] .v2-ref__history-caret:dir(rtl) { transform:scaleX(-1) rotate(90deg); }
+.v2-ref__history-list { display:grid; margin:var(--v2-space-sm) 0 0; padding:0; list-style:none; }
+.v2-ref__history-item { display:grid; gap:2px; padding:var(--v2-space-md) 0; border-top:1px solid var(--v2-line); }
+.v2-ref__history-label { margin:0; font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-ref__history-rule { margin:0; font:500 15px/1.35 var(--v2-font-ui); color:var(--v2-ink); }
+
+/* ---- Below 1024 px: one column, the panels after the main content (at 768 px, with the shell's drawer). */
+@media (max-width:1023px) {
+  .v2-ref__layout { grid-template-columns:minmax(0, 1fr); }
+  .v2-ref__aside { grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); }
+}
+
+@media (pointer:coarse), (max-width:767px) {
+  .v2-ref__reveal { min-width:var(--v2-touch); }
+  .v2-ref .v2-ref__pick, .v2-ref__history-summary { min-height:var(--v2-touch); }
+}
+
+/* ---- Below 768 px (in either direction). */
+@media (max-width:767px) {
+  .v2-ref__head { flex-direction:column; align-items:stretch; gap:var(--v2-space-lg); }
+  .v2-ref__head > .v2-button { width:100%; }
+  .v2-ref .v2-ref__title { font-size:30px; }
+  .v2-ref__source-head, .v2-ref__rate, .v2-ref__source-foot, .v2-ref__empty { padding-inline:var(--v2-space-lg); }
+  .v2-ref__source-head .v2-ref__meta { display:none; }
+  .v2-ref__source-head .v2-badge--published { display:none; }
+  .v2-ref__add-rate--wide { display:none; }
+  .v2-ref__add-rate--narrow { display:inline-flex; }
+  .v2-ref__source-foot { flex-direction:column; align-items:stretch; }
+  .v2-ref__foot-actions { justify-content:space-between; }
+  .v2-ref__label-wide { display:none; }
+  .v2-ref__label-narrow { display:inline; }
+  .v2-ref__pair { display:block; }
+  .v2-ref__rate { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center; }
+  .v2-ref__rate-actions { display:contents; }
+  .v2-ref__rate-actions > .v2-ref__fresh { grid-column:1; grid-row:2; justify-self:start; }
+  .v2-ref__rate-actions > .v2-button { grid-column:2; grid-row:1 / span 2; }
+  .v2-ref__types { display:none; }
+  .v2-ref__aside { grid-template-columns:minmax(0, 1fr); }
+  .v2-ref__modes, .v2-ref__pair-fields { grid-template-columns:minmax(0, 1fr); }
+  .v2-ref__picks { padding-top:0; }
+  .v2-ref__actions > .v2-button { flex:1 1 auto; }
+  .v2-ref__rule, .v2-ref__example-figures { font-size:22px; }
+
+  /* The reference dialogs as bottom sheets (the shell's sheet precedent, manager-v2-shell.css). */
+  .v2-dialog.v2-ref__dialog { inset:auto 0 0; width:100%; max-width:none; max-height:calc(100svh - var(--v2-space-3xl)); margin:0; padding:var(--v2-space-xl) var(--v2-space-lg) calc(var(--v2-space-lg) + env(safe-area-inset-bottom)); border-radius:var(--v2-radius-l) var(--v2-radius-l) 0 0; }
+}
+
+@media (max-width:479px) {
+  .v2-ref__kind-grid { grid-template-columns:minmax(0, 1fr); }
+  .v2-ref__oldnew { grid-template-columns:minmax(0, 1fr); }
+  .v2-ref__oldnew-arrow { transform:rotate(90deg); }
+}
+
+@media (forced-colors:active) {
+  .v2-ref__source, .v2-ref__oldnew, .v2-ref__current, .v2-ref__preview, .v2-ref__example, .v2-ref__kind, .v2-ref__code { border:1px solid CanvasText; }
+  .v2-ref .v2-ref__pick[aria-pressed='true'] { outline:2px solid Highlight; }
+}
+
+@keyframes v2-ref-sheet-in { from { transform:translateY(100%); } }
+
+@media (prefers-reduced-motion:no-preference) {
+  .v2-ref__history-caret { transition:transform var(--v2-motion-hover) ease-out; }
+}
+
+@media (prefers-reduced-motion:no-preference) and (max-width:767px) {
+  .v2-dialog.v2-ref__dialog[open] { animation:v2-ref-sheet-in var(--v2-motion-panel) ease-out; }
+}

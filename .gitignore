@@ -1,0 +1,22 @@
+# dependencies and builds
+node_modules/
+.next/
+.next-manager/
+.next-storefront/
+next-env.d.ts
+*.tsbuildinfo
+
+# local settings and secrets (credentials live in the data home, outside the repository)
+.env
+.env.*
+!.env.example
+
+# test and tool output
+test-results/
+playwright-report/
+coverage/
+artifacts/
+.local-media/
+
+# Optional local demonstration photos: never committed (no photography in this repository is cleared for publication).
+/public/demo-media/

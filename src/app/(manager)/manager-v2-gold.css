@@ -1,0 +1,59 @@
+/* « Cours de l’or ». The page reuses the reference pages' frame and dialog
+   (manager-v2-reference.css: .v2-ref head, layout from 1024 px, cards, history, bottom-sheet dialog below 768 px); these
+   rules add only what is the gold page's own: the header actions, a quote line that is also the « Utilisé par » toggle,
+   and the history panel. --v2-* tokens only, so the dark theme comes with them; logical properties only, so the
+   same rules mirror in Arabic. Touch targets are 44 px on coarse pointers and narrow screens. */
+
+.v2-gold__head-actions { display:flex; flex:none; flex-wrap:wrap; align-items:center; gap:var(--v2-space-sm); }
+
+/* ---- A quote line: the karat, the price per gram, the quote's number, author and time; the line picks it. */
+.v2-gold__row { padding-block:var(--v2-space-sm); }
+.v2-gold__pick {
+  display:grid; flex:1 1 auto; gap:2px; min-width:0; min-height:var(--v2-control-h); margin:0;
+  padding:var(--v2-space-xs) var(--v2-space-sm); margin-inline-start:calc(-1 * var(--v2-space-sm));
+  border:0; border-radius:var(--v2-radius-s); background:transparent; color:inherit; font:inherit; text-align:start; cursor:pointer;
+}
+.v2-gold__pick:hover { background:var(--v2-surface-2); }
+.v2-gold__pick:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-gold__row[data-picked] .v2-gold__pick { background:var(--v2-gold-wash); box-shadow:inset 3px 0 0 var(--v2-gold); }
+.v2-gold__row[data-picked] .v2-gold__pick:dir(rtl) { box-shadow:inset -3px 0 0 var(--v2-gold); }
+.v2-gold__karat { font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-gold__pick .v2-ref__meta { display:block; }
+/* From 768 px the karat is a column of its own, the price and its line beside it; below, stacked. */
+@media (min-width:768px) {
+  .v2-gold__pick { grid-template-columns:minmax(0, 2fr) minmax(0, 3fr); column-gap:var(--v2-space-lg); align-items:start; }
+  .v2-gold__karat { grid-row:1 / span 2; font:600 14px/1.35 var(--v2-font-ui); color:var(--v2-ink); }
+  .v2-gold__pick > .v2-ref__rate-value, .v2-gold__pick > .v2-ref__meta { grid-column:2; }
+}
+
+/* Below 768 px, « Ajouter un cours » and « Historique » under the cards instead of the header. */
+.v2-gold__foot-actions { display:grid; gap:var(--v2-space-sm); }
+.v2-gold__foot-actions > .v2-button { width:100%; }
+@media (min-width:768px) {
+  .v2-gold__foot-actions { display:none; }
+}
+
+/* ---- « Utilisé par » and the history */
+.v2-gold__usage .v2-ref__meta { color:var(--v2-ink); }
+.v2-gold__history[hidden] { display:none; }
+.v2-gold__chain-history:first-of-type { border-top:0; padding-top:0; }
+.v2-gold__link { color:var(--v2-gold); text-decoration:underline; text-underline-offset:2px; }
+.v2-gold__link:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); border-radius:var(--v2-radius-s); }
+
+@media (pointer:coarse), (max-width:767px) {
+  .v2-gold__pick { min-height:var(--v2-touch); }
+}
+
+/* ---- Below 768 px: the header shows no button. A line follows the reference pages' narrow grid
+   (manager-v2-reference.css): the quote, its age under it, « Mettre à jour » beside both. */
+@media (max-width:767px) {
+  .v2-gold__head-actions { display:none; }
+}
+
+@media (forced-colors:active) {
+  .v2-gold__row[data-picked] .v2-gold__pick { outline:2px solid CanvasText; outline-offset:-2px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .v2-gold__pick { transition:none; }
+}

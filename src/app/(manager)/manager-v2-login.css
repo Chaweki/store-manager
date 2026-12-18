@@ -1,0 +1,72 @@
+/* Login, designed at 1440, 1024, 768, 390 and 320 px. Manager-only, loaded by
+   the Manager layout after manager-v2.css. Widths between those sizes follow
+   the nearest size below them; the 1280 px step for sizes repeats the shell's. */
+
+.manager-body:has(.v2-login) { background:var(--v2-canvas); }
+
+/* 768–1023: a 220 px photo band above a full-width form. */
+.v2-login { display:grid; grid-template-columns:minmax(0, 1fr); align-content:start; min-height:100svh; color:var(--v2-ink); font:var(--v2-type-body); }
+.v2-login__photo { position:relative; height:220px; margin:0; overflow:hidden; background:var(--v2-surface-2); }
+.v2-login__image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.v2-login__caption { position:absolute; inset-inline-start:var(--v2-space-md); inset-block-end:var(--v2-space-md); display:flex; align-items:center; gap:var(--v2-space-sm); max-width:calc(100% - 2 * var(--v2-space-md)); padding:var(--v2-space-sm) var(--v2-space-md); border-radius:var(--v2-radius-s); background:var(--v2-surface); background:color-mix(in srgb, var(--v2-surface) 90%, transparent); color:var(--v2-ink-2); font:400 12px/1.3 var(--v2-font-ui); }
+.v2-login__caption .v2-icon { color:var(--v2-ink-2); }
+.v2-login__panel { display:flex; justify-content:center; padding:var(--v2-space-xl); }
+.v2-login__column { display:flex; flex-direction:column; gap:var(--v2-space-lg); width:100%; }
+
+.v2-login__brand { display:flex; flex-direction:column; gap:2px; }
+.v2-login__wordmark { margin:0; font:400 30px/1.1 var(--v2-font-display); letter-spacing:var(--v2-tracking-tight); color:var(--v2-ink); }
+.v2-login__brand-sub { margin:0; font:400 12px/1.4 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-login__heading { display:flex; flex-direction:column; gap:6px; }
+.v2-login__heading h1 { margin:0; font:400 24px/1.1 var(--v2-font-display); color:var(--v2-ink); }
+.v2-login__heading p { margin:0; font:400 14px/1.3 var(--v2-font-ui); color:var(--v2-ink-2); }
+
+.v2-login__form { display:flex; flex-direction:column; gap:var(--v2-space-lg); }
+/* Invisible normally; forced colours draw it, so the alert keeps its edge when its background is dropped. */
+.v2-login__form .v2-alert { border:1px solid transparent; }
+.v2-login__fields { display:flex; flex-direction:column; gap:var(--v2-space-lg); }
+.v2-login__fields .v2-field__box { min-height:48px; }
+.v2-login__fields .v2-checkbox { align-self:flex-start; font:400 13px/1.3 var(--v2-font-ui); }
+.v2-login__submit { width:100%; min-height:48px; }
+
+.v2-login__notes { display:flex; flex-direction:column; gap:10px; padding-top:var(--v2-space-lg); border-top:1px solid var(--v2-line); }
+.v2-login__notes p { display:flex; gap:var(--v2-space-sm); margin:0; font:400 12px/1.45 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-login__notes .v2-icon { margin-top:2px; color:var(--v2-ink-2); }
+
+/* 360–767: a 160 px band. */
+@media (max-width:767px) {
+  .v2-login__photo { height:160px; }
+}
+
+/* Below 360: no photo, 16 px margins. */
+@media (max-width:359px) {
+  .v2-login__photo { display:none; }
+  .v2-login__panel { padding:var(--v2-space-lg); }
+  .v2-login__wordmark { font-size:26px; }
+}
+
+/* ≥ 1024: the photo beside a centred 400 px form. */
+@media (min-width:1024px) {
+  .v2-login { grid-template-columns:clamp(460px, 44.45vw, 640px) minmax(0, 1fr); align-content:stretch; }
+  .v2-login__photo { height:auto; min-height:100svh; }
+  .v2-login__panel { align-items:center; padding:var(--v2-space-3xl); }
+  .v2-login__column { max-width:400px; }
+}
+
+/* ≥ 1280: the 1440 px design's sizes for a pointer. */
+@media (min-width:1280px) {
+  .v2-login__caption { inset-inline-start:var(--v2-space-2xl); inset-block-end:var(--v2-space-2xl); max-width:calc(100% - 2 * var(--v2-space-2xl)); }
+  .v2-login__column, .v2-login__form { gap:var(--v2-space-xl); }
+  .v2-login__brand { gap:var(--v2-space-xs); }
+  .v2-login__wordmark { font-size:34px; line-height:1; }
+  .v2-login__brand-sub { font-size:13px; }
+  .v2-login__heading h1 { font-size:28px; line-height:1; }
+  .v2-login__notes p { font-size:13px; }
+}
+@media (min-width:1280px) and (pointer:fine) {
+  .v2-login__fields .v2-field__box { min-height:var(--v2-control-h); }
+  .v2-login__submit { min-height:var(--v2-touch); }
+}
+
+/* The notice shown before the page can submit. */
+.v2-login__form .v2-login__preparing { height:auto; padding-block:6px; line-height:1.3; white-space:normal; }
+.v2-login__unavailable { margin:0; font:var(--v2-type-body); color:var(--v2-danger); }

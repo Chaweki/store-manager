@@ -1,0 +1,212 @@
+/* The calculated-price draft of one product. This screen has no design of its
+   own, so it follows the V2 components and the gold-rate page's grid: inputs on
+   the left, the calculation on the right from 1280 px, one column below. */
+
+.v2-calc { display:grid; gap:var(--v2-space-xl); min-width:0; }
+.v2-calc__eyebrow { margin:0 0 var(--v2-space-xs); font:var(--v2-type-meta); color:var(--v2-ink-2); text-transform:uppercase; letter-spacing:.06em; }
+.v2-calc__status:empty { display:none; }
+.v2-calc h2 { margin:0; font:var(--v2-type-block); color:var(--v2-ink); }
+.v2-calc h3 { margin:0; font:var(--v2-type-label); font-size:16px; color:var(--v2-ink); }
+
+
+.v2-calc__form { display:grid; gap:var(--v2-space-lg); min-width:0; }
+.v2-calc__fieldset { display:grid; gap:var(--v2-space-lg); min-width:0; margin:0; padding:0; border:0; }
+.v2-calc__section { display:grid; gap:var(--v2-space-md); min-width:0; }
+.v2-calc__section > p { margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-calc__grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--v2-space-md); align-items:start; }
+.v2-calc__grid--three { grid-template-columns:repeat(3, minmax(0,1fr)); }
+.v2-calc__empty { margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-calc__error { margin:0; font:var(--v2-type-body); color:var(--v2-danger); }
+
+.v2-calc__charges { display:grid; gap:var(--v2-space-md); margin:0; padding:0; list-style:none; }
+.v2-calc__charge fieldset { display:grid; gap:var(--v2-space-md); min-width:0; margin:0; padding:var(--v2-space-md); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); }
+.v2-calc__charge legend { padding:0 var(--v2-space-xs); font:var(--v2-type-label); color:var(--v2-ink); }
+.v2-calc__charge fieldset > .v2-button:last-child { justify-self:start; }
+.v2-calc__service { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--v2-space-md); align-items:end; }
+.v2-calc__service .v2-field { min-width:0; }
+
+.v2-calc__actions { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:var(--v2-space-md); }
+.v2-calc__actions .v2-calc__error { flex:1 1 100%; text-align:end; }
+
+.v2-calc__breakdown { display:grid; gap:var(--v2-space-sm); min-width:0; }
+.v2-calc__price-label { margin:0; font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-calc__price-note { margin:0; font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-calc__facts { display:grid; gap:0; margin:0; border-top:1px solid var(--v2-line); }
+.v2-calc__facts > div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--v2-space-sm); align-items:baseline; padding:var(--v2-space-sm) 0; border-bottom:1px solid var(--v2-line); }
+.v2-calc__facts dt { font:var(--v2-type-body); color:var(--v2-ink); min-width:0; }
+.v2-calc__facts dd { margin:0; font:var(--v2-type-body); color:var(--v2-ink); text-align:end; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.v2-calc__facts-total dt, .v2-calc__facts-total dd { font-weight:600; }
+.v2-calc__formula { display:block; font:var(--v2-type-meta); color:var(--v2-ink-2); overflow-wrap:anywhere; }
+.v2-calc__compare { margin:0; font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-calc__rules { display:grid; gap:var(--v2-space-xs); margin:0; padding-inline-start:1.25rem; list-style:disc; font:var(--v2-type-meta); color:var(--v2-ink-2); }
+
+.v2-calc__review { display:grid; gap:var(--v2-space-sm); margin:var(--v2-space-md) 0; padding:var(--v2-space-md); border-radius:var(--v2-radius-m); background:var(--v2-surface-2); }
+.v2-calc__review > div { display:grid; grid-template-columns:120px minmax(0,1fr); gap:var(--v2-space-sm); align-items:baseline; }
+.v2-calc__review dt { font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-calc__review dd { margin:0; font:var(--v2-type-body); color:var(--v2-ink); overflow-wrap:anywhere; }
+
+.v2-calc__history { display:grid; gap:var(--v2-space-md); min-width:0; }
+.v2-calc__history > p { margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-calc__history-list { display:grid; gap:var(--v2-space-sm); margin:0; padding:0; list-style:none; }
+.v2-calc__history-item { display:grid; gap:var(--v2-space-xs); padding:var(--v2-space-md); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); min-width:0; }
+.v2-calc__history-title, .v2-calc__history-meta { margin:0; overflow-wrap:anywhere; }
+.v2-calc__history-title { font:var(--v2-type-body); color:var(--v2-ink); font-variant-numeric:tabular-nums; }
+.v2-calc__history-meta { font:var(--v2-type-meta); color:var(--v2-ink-2); }
+
+
+/* < 768: one column; full-width actions and 44 px targets. */
+@media (max-width:767px) {
+  .v2-calc__grid, .v2-calc__grid--three, .v2-calc__service { grid-template-columns:minmax(0,1fr); }
+  .v2-calc__actions .v2-button, .v2-calc__service .v2-button { flex:1 1 100%; width:100%; }
+  .v2-calc__review > div { grid-template-columns:minmax(0,1fr); gap:2px; }
+}
+
+
+/* The page header with « Retour au bijou », the steps of the price, one card per choice, « Bijou, façon et taxe », and
+   the preview column with the save button.
+   Two columns from 1280 px; one column below, where a bar keeps the price and the save button at the bottom of the
+   screen from 768 px. */
+.v2-num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+.v2-calc__head { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"title ." "lede back"; column-gap:var(--v2-space-xl); row-gap:var(--v2-space-xs); align-items:center; }
+.v2-calc__head[data-stale] { grid-template-areas:"title back" "lede badge"; }
+.v2-calc .v2-calc__head h1 { grid-area:title; margin:0; font:var(--v2-type-page); letter-spacing:var(--v2-tracking-tight); color:var(--v2-ink); overflow-wrap:anywhere; }
+.v2-calc__lede { grid-area:lede; margin:0; max-width:76ch; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-calc__back { grid-area:back; justify-self:end; display:inline-flex; align-items:center; gap:var(--v2-space-sm); min-height:var(--v2-touch); font:var(--v2-type-body); color:var(--v2-ink-2); text-decoration:none; }
+.v2-calc__back:hover { color:var(--v2-ink); }
+.v2-calc__back:focus-visible, .v2-calc__card-link a:focus-visible, .v2-basis__rounding a:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-calc__head-badge { grid-area:badge; justify-self:end; }
+
+.v2-calc__layout, .v2-calc__top { display:grid; grid-template-columns:minmax(0,1fr) minmax(320px,400px); gap:var(--v2-space-xl); align-items:start; min-width:0; }
+.v2-calc__top { grid-template-columns:minmax(0,1fr) minmax(300px,360px); }
+.v2-calc__main, .v2-calc__top-main, .v2-calc__top-aside { display:grid; gap:var(--v2-space-xl); min-width:0; }
+.v2-calc__aside { position:sticky; top:var(--v2-space-xl); display:grid; gap:var(--v2-space-lg); min-width:0; }
+
+/* The steps (PriceLifecycle.tsx): four columns; on a phone « Étape n sur 4 » and the current step's text. */
+.v2-life { padding:var(--v2-space-xl); }
+.v2-life__compact { display:none; }
+.v2-life__steps { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); margin:0; padding:0; list-style:none; }
+.v2-life__step { display:grid; align-content:start; gap:var(--v2-space-sm); padding-inline:var(--v2-space-lg); border-inline-start:1px solid var(--v2-line); min-width:0; }
+.v2-life__step:first-child { padding-inline-start:0; border-inline-start:0; }
+.v2-life__step:last-child { padding-inline-end:0; }
+.v2-life__title { display:flex; align-items:center; gap:var(--v2-space-sm); margin:0; font:600 15px/1.3 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-life__icon { display:inline-grid; place-items:center; flex:none; width:28px; height:28px; border-radius:50%; background:var(--v2-gold-wash); color:var(--v2-gold); }
+.v2-life__step[data-state="here"] .v2-life__icon { background:var(--v2-ink); color:var(--v2-surface); }
+.v2-life__step[data-state="done"] .v2-life__icon { background:var(--v2-success-wash); color:var(--v2-success); }
+.v2-life__step[data-state="stale"] .v2-life__icon { background:var(--v2-warning-wash); color:var(--v2-warning); }
+.v2-life__text { margin:0; font:400 13px/1.5 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-life__note { margin:0; font:600 12px/1.3 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-life__step[data-state="here"] .v2-life__note { color:var(--v2-gold); }
+.v2-life__step[data-state="done"] .v2-life__note { color:var(--v2-success); }
+.v2-life__step[data-state="stale"] .v2-life__note { color:var(--v2-warning); }
+
+/* One card per choice. */
+.v2-calc__card { display:grid; gap:var(--v2-space-lg); min-width:0; }
+.v2-calc .v2-calc__card-title { margin:0; font:600 18px/1.3 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-calc__card-title + .v2-calc__card-lede { margin-top:calc(-1 * var(--v2-space-md)); }
+.v2-calc__card-lede { margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-calc__modes { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); align-items:start; gap:var(--v2-space-lg); }
+.v2-calc__karat { max-width:320px; }
+.v2-calc__quotes { gap:var(--v2-space-md); }
+.v2-calc__quote { align-items:center; padding:var(--v2-space-lg) var(--v2-space-lg); }
+.v2-calc__quote .v2-choice__title { font:600 16px/1.3 var(--v2-font-ui); }
+.v2-calc__quote .v2-choice__title-row { display:flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-sm); }
+.v2-calc__quote-badge { margin-inline-start:auto; flex:none; }
+.v2-calc__quote-badge:empty { display:none; }
+.v2-calc__code { display:inline-flex; align-items:center; padding:1px 6px; border:1px solid var(--v2-ink); border-radius:var(--v2-radius-s); font:600 11px/1.4 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-calc__none { display:grid; justify-items:start; gap:var(--v2-space-sm); padding:var(--v2-space-xl); border-radius:var(--v2-radius-m); background:var(--v2-surface-2); color:var(--v2-ink-2); }
+.v2-calc__none h3 { margin:0; font:600 14px/1.4 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-calc__none p { margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-calc__none .v2-button, .v2-calc__card-actions .v2-button { text-decoration:none; }
+.v2-calc__card-link { margin:0; }
+.v2-calc__card-link a, .v2-basis__rounding a { display:inline-flex; align-items:center; min-height:var(--v2-touch); font:600 13px/1.3 var(--v2-font-ui); color:var(--v2-gold); text-decoration:none; }
+.v2-calc__card-link a:hover, .v2-basis__rounding a:hover { text-decoration:underline; }
+.v2-calc__card-info { display:flex; align-items:flex-start; gap:var(--v2-space-sm); margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-calc__card-info .v2-icon, .v2-calc__card-info svg { flex:none; margin-top:2px; }
+.v2-calc__card-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-md); margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-calc__source-field { max-width:440px; }
+.v2-basis__rate { display:flex; align-items:center; justify-content:space-between; gap:var(--v2-space-md); padding:var(--v2-space-md) var(--v2-space-lg); border-radius:var(--v2-radius-m); background:var(--v2-surface-2); min-width:0; }
+.v2-basis__rate-main { display:grid; gap:2px; min-width:0; }
+.v2-basis__rate p { margin:0; overflow-wrap:anywhere; }
+.v2-basis__rate-label, .v2-basis__meta { font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-basis__rate-value { font:600 16px/1.35 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-basis__indicative { display:flex; align-items:flex-start; gap:var(--v2-space-md); margin:0; font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-basis__indicative .v2-badge { flex:none; }
+.v2-basis__rounding { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:var(--v2-space-md); }
+.v2-basis__rounding > svg, .v2-basis__rounding > .v2-icon { color:var(--v2-gold); }
+.v2-basis__rounding p { margin:0; font:var(--v2-type-body); color:var(--v2-ink); }
+
+/* « Bijou, façon et taxe »: the summary, then the fields. */
+.v2-calc__product > .v2-button { justify-self:start; }
+.v2-calc__summary { display:grid; margin:0; border-top:1px solid var(--v2-line); }
+.v2-calc__summary > div { display:grid; grid-template-columns:minmax(120px,160px) minmax(0,1fr); gap:var(--v2-space-lg); padding:var(--v2-space-md) 0; border-bottom:1px solid var(--v2-line); }
+.v2-calc__summary dt { font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-calc__summary dd { margin:0; font:500 14px/1.55 var(--v2-font-ui); color:var(--v2-ink); overflow-wrap:anywhere; }
+.v2-calc__missing { color:var(--v2-ink-3); font-weight:400; }
+.v2-calc__fields { display:grid; gap:var(--v2-space-xl); min-width:0; }
+.v2-calc__fields[hidden] { display:none; }
+.v2-calc__group { display:grid; gap:var(--v2-space-md); padding-top:var(--v2-space-lg); border-top:1px solid var(--v2-line); min-width:0; }
+.v2-calc__group > p { margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-calc__group > .v2-button { justify-self:start; }
+
+/* The preview column. */
+.v2-calc__preview { --v2-calc-pad:var(--v2-space-xl); display:grid; gap:var(--v2-space-sm); align-content:start; padding:var(--v2-calc-pad); overflow:hidden; }
+.v2-calc__preview-head { display:flex; align-items:center; justify-content:space-between; gap:var(--v2-space-md); }
+.v2-calc__preview-head h2 { font:600 16px/1.4 var(--v2-font-ui); }
+.v2-calc__price { margin:0; font:400 34px/1.1 var(--v2-font-display); font-variant-numeric:tabular-nums; color:var(--v2-ink); overflow-wrap:anywhere; }
+.v2-calc__price-meta { margin:0 0 var(--v2-space-sm); font:var(--v2-type-meta); font-weight:400; color:var(--v2-ink-2); }
+.v2-calc__preview .v2-calc__facts { margin-inline:calc(-1 * var(--v2-calc-pad)); padding:var(--v2-space-sm) var(--v2-calc-pad) 0; border-top:1px solid var(--v2-line); }
+.v2-calc__facts > .v2-calc__fact { padding:var(--v2-space-sm) 0; border-bottom:0; align-items:start; }
+.v2-calc__fact-label { display:block; }
+.v2-calc__fact dd { font-weight:600; }
+.v2-calc__preview-note { display:flex; align-items:flex-start; gap:var(--v2-space-sm); margin:var(--v2-space-sm) calc(-1 * var(--v2-calc-pad)) calc(-1 * var(--v2-calc-pad)); padding:var(--v2-space-md) var(--v2-calc-pad); background:var(--v2-surface-2); font:var(--v2-type-meta); font-weight:400; color:var(--v2-ink-2); }
+.v2-calc__preview-note svg { flex:none; margin-top:1px; }
+.v2-calc__preview-empty { padding:var(--v2-space-lg) 0; }
+.v2-calc__save { display:grid; gap:var(--v2-space-md); }
+.v2-calc__save > .v2-button { width:100%; min-height:48px; justify-content:center; }
+.v2-calc__save-note { margin:0; font:var(--v2-type-meta); font-weight:400; text-align:center; color:var(--v2-ink-2); }
+.v2-calc__bar { display:none; }
+
+@media (max-width:1279px) {
+  .v2-calc__layout, .v2-calc__top { grid-template-columns:minmax(0,1fr); }
+  .v2-calc__aside { position:static; }
+  .v2-calc__bar { position:sticky; z-index:5; bottom:0; display:flex; align-items:center; justify-content:space-between; gap:var(--v2-space-lg); margin-inline:calc(-1 * var(--v2-space-2xl)); padding:var(--v2-space-md) var(--v2-space-2xl); border-top:1px solid var(--v2-line); background:var(--v2-surface); }
+  .v2-calc__bar p { display:grid; gap:2px; margin:0; min-width:0; }
+  .v2-calc__bar-label { font:var(--v2-type-meta); font-weight:400; color:var(--v2-ink-2); }
+  .v2-calc__bar-price { font:400 24px/1.1 var(--v2-font-display); color:var(--v2-ink); }
+  .v2-calc__bar .v2-button { flex:none; }
+}
+@media (max-width:1023px) {
+  .v2-calc .v2-calc__head h1 { font-size:32px; }
+  .v2-calc__bar { margin-inline:calc(-1 * var(--v2-space-xl)); padding-inline:var(--v2-space-xl); }
+}
+/* < 768: « Retour au bijou » above the name; the steps folded; the choices stacked; no bar (the bottom navigation). */
+@media (max-width:767px) {
+  .v2-calc__head, .v2-calc__head[data-stale] { grid-template-columns:minmax(0,1fr); grid-template-areas:"back" "title" "lede" "badge"; }
+  .v2-calc__back, .v2-calc__head-badge { justify-self:start; }
+  .v2-calc .v2-calc__head h1 { font-size:30px; }
+  .v2-calc__bar { display:none; }
+  .v2-life { padding:var(--v2-space-lg); }
+  .v2-life__compact { display:grid; gap:var(--v2-space-md); margin-bottom:var(--v2-space-sm); }
+  .v2-life__bars { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; }
+  .v2-life__bars > span { height:4px; border-radius:2px; background:var(--v2-line); }
+  .v2-life__bars > span[data-done] { background:var(--v2-ink); }
+  .v2-life__where { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:var(--v2-space-xs) var(--v2-space-md); margin:0; font:var(--v2-type-body); color:var(--v2-ink); }
+  .v2-life__where span { font:var(--v2-type-meta); font-weight:400; color:var(--v2-ink-2); }
+  .v2-life__steps { grid-template-columns:minmax(0,1fr); }
+  .v2-life__step { padding:0; border:0; }
+  .v2-life__step:not([data-current]) { display:none; }
+  .v2-life__step .v2-life__title { display:none; }
+  .v2-calc__modes { grid-template-columns:minmax(0,1fr); }
+  .v2-calc__karat, .v2-calc__source-field { max-width:none; }
+  .v2-calc__quote { display:grid; grid-template-columns:auto minmax(0,1fr); }
+  .v2-calc__quote-badge { grid-column:2; margin-inline-start:0; justify-self:start; }
+  .v2-basis__rate { align-items:flex-start; }
+  .v2-basis__rounding { grid-template-columns:minmax(0,1fr); justify-items:start; gap:var(--v2-space-sm); }
+  .v2-calc__summary > div { grid-template-columns:minmax(0,2fr) minmax(0,3fr); }
+  .v2-calc__preview { --v2-calc-pad:var(--v2-space-lg); }
+  .v2-calc__price { font-size:30px; }
+}
+@media (max-width:359px) {
+  .v2-calc .v2-calc__head h1 { font-size:26px; }
+}

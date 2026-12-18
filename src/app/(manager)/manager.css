@@ -1,0 +1,45 @@
+.manager-body { background:var(--v2-canvas); color:var(--v2-ink); font-family:var(--font-onest),sans-serif; margin:0; }
+.manager-main { width:100%; max-width:1214px; margin:0 auto; padding:40px; }
+.manager-back-link { display:inline-flex; align-items:center; min-height:44px; margin:0 0 12px; color:var(--v2-gold); font-size:15px; font-weight:600; text-decoration:none; }
+.manager-header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-bottom:30px; border-bottom:1px solid var(--v2-line); }
+.manager-header nav { display:flex; gap:12px; align-items:center; }
+.manager-header a,.manager-link { color:var(--v2-gold); text-decoration:underline; text-underline-offset:3px; }
+.manager-main h1 { font-size:clamp(25px,5vw,32px); font-weight:600; line-height:1.15; margin:0 0 10px; }
+.manager-muted { color:var(--v2-ink-2); font-size:14px; line-height:1.5; }
+.manager-panel { background:var(--v2-surface); border:1px solid var(--v2-line); padding:24px; margin-top:24px; }
+.manager-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.manager-field { display:flex; flex-direction:column; gap:7px; min-width:0; font-size:14px; font-weight:600; }
+.manager-field input,.manager-field textarea,.manager-field select { width:100%; min-height:48px; border:1px solid var(--v2-line-strong); border-radius:4px; background:var(--v2-surface); color:var(--v2-ink); padding:11px 12px; font-size:16px; font-weight:400; }
+.manager-field textarea { min-height:110px; resize:vertical; }
+.manager-field input[type=file] { padding:10px; }
+.manager-field input:focus-visible,.manager-field textarea:focus-visible,.manager-field select:focus-visible,.manager-button:focus-visible,.manager-link:focus-visible,.manager-header a:focus-visible,.manager-back-link:focus-visible { outline:3px solid var(--v2-gold); outline-offset:3px; }
+.manager-stack { display:flex; flex-direction:column; gap:18px; }
+.manager-stack[hidden] { display:none; }
+.manager-button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; min-width:44px; padding:10px 19px; border:1px solid var(--v2-gold); border-radius:4px; background:var(--v2-gold); color:var(--v2-on-ink); font-weight:600; cursor:pointer; text-align:center; }
+.manager-button.secondary { background:transparent; color:var(--v2-gold); }
+.manager-button:disabled { opacity:.55; cursor:wait; }
+.manager-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:25px; }
+.manager-error { color:var(--v2-danger); font-weight:600; padding:12px; border-inline-start:3px solid var(--v2-danger); background:var(--v2-danger-wash); }
+.manager-status { font-size:13px; font-weight:600; color:var(--v2-success); }
+.manager-status.draft { color:var(--v2-gold); }
+.manager-list { list-style:none; padding:0; margin:24px 0 0; border-top:1px solid var(--v2-line); }
+.manager-list li { display:flex; gap:16px; align-items:center; justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--v2-line); }
+.manager-list .manager-actions { margin-top:0; justify-content:flex-end; }
+.manager-list img,.manager-review img { width:92px; height:92px; object-fit:cover; background:var(--v2-surface-3); }
+.manager-review { display:flex; gap:20px; align-items:flex-start; }
+.manager-step-label { font-size:13px; color:var(--v2-gold); font-weight:600; margin-bottom:18px; }
+.manager-notice { border-top:1px solid var(--v2-line); padding-top:14px; margin-top:24px; }
+@media(max-width:1023px) {
+  .manager-main { padding:28px; }
+}
+@media(max-width:767px) {
+  .manager-main { padding:7px 20px calc(110px + env(safe-area-inset-bottom)); }
+  .manager-main h1 { font-size:28px; }
+}
+@media(max-width:520px) { .manager-panel { padding:18px; } .manager-grid { grid-template-columns:1fr; } .manager-list li { align-items:flex-start; flex-direction:column; } .manager-list .manager-actions { justify-content:flex-start; } .manager-review { flex-direction:column; } }
+@media(max-width:359px) { .manager-main h1 { font-size:24px; } }
+@media(prefers-reduced-motion:no-preference) { .manager-button { transition:background-color .2s,color .2s; } .manager-button:hover { background:var(--v2-ink-hover); } .manager-button.secondary:hover { background:var(--v2-surface-2); } }
+
+/* Route error boundary. The login is in manager-v2-login.css, the product list in manager-v2-list.css. */
+.manager-route-error { min-height:100svh; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:12px; max-width:600px; margin:auto; padding:20px; }
+.manager-route-error h1,.manager-route-error p { margin:0; }

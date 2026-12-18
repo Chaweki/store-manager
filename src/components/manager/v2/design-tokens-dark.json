@@ -1,0 +1,103 @@
+{
+  "source": {
+    "note": "The dark-theme values of the 24 v2-* colour variables, exported read-only from the design tool. Their light values are in design-tokens.json."
+  },
+  "variables": {
+    "v2-canvas": {
+      "type": "color",
+      "value": "#15130F"
+    },
+    "v2-surface": {
+      "type": "color",
+      "value": "#1D1A16"
+    },
+    "v2-surface-2": {
+      "type": "color",
+      "value": "#25211C"
+    },
+    "v2-surface-3": {
+      "type": "color",
+      "value": "#2E2923"
+    },
+    "v2-ink": {
+      "type": "color",
+      "value": "#F3EDE3"
+    },
+    "v2-ink-2": {
+      "type": "color",
+      "value": "#CDC3B6"
+    },
+    "v2-ink-3": {
+      "type": "color",
+      "value": "#ACA295"
+    },
+    "v2-on-ink": {
+      "type": "color",
+      "value": "#1D1B18"
+    },
+    "v2-line": {
+      "type": "color",
+      "value": "#3A342C"
+    },
+    "v2-line-strong": {
+      "type": "color",
+      "value": "#8C8274"
+    },
+    "v2-gold": {
+      "type": "color",
+      "value": "#D4B077"
+    },
+    "v2-gold-soft": {
+      "type": "color",
+      "value": "#8F7548"
+    },
+    "v2-gold-wash": {
+      "type": "color",
+      "value": "#3A2F1D"
+    },
+    "v2-success": {
+      "type": "color",
+      "value": "#86C6A0"
+    },
+    "v2-success-wash": {
+      "type": "color",
+      "value": "#1D3328"
+    },
+    "v2-warning": {
+      "type": "color",
+      "value": "#E3B867"
+    },
+    "v2-warning-wash": {
+      "type": "color",
+      "value": "#3B2F17"
+    },
+    "v2-danger": {
+      "type": "color",
+      "value": "#F0928D"
+    },
+    "v2-danger-wash": {
+      "type": "color",
+      "value": "#3E201F"
+    },
+    "v2-info": {
+      "type": "color",
+      "value": "#94BDDA"
+    },
+    "v2-info-wash": {
+      "type": "color",
+      "value": "#1C2D3A"
+    },
+    "v2-neutral-wash": {
+      "type": "color",
+      "value": "#2A2620"
+    },
+    "v2-scrim": {
+      "type": "color",
+      "value": "#000000A6"
+    },
+    "v2-ink-hover": {
+      "type": "color",
+      "value": "#DDD4C7"
+    }
+  }
+}

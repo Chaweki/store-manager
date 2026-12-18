@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The base both applications share: Tailwind's reset above, then the text rendering. Each application styles its own
+   pages: the Manager in src/app/(manager)/*.css, the catalogue in src/app/[locale]/catalogue.css. */
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}

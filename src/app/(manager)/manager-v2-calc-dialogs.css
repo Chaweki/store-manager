@@ -1,0 +1,91 @@
+/* The approval and activation dialogs of engine v2
+   (CalculatedPriceApprovalAction.tsx, CalculatedPriceActivationAction.tsx: Dialog className "v2-cdlg", closeButton).
+   Engine v1's dialogs keep their frame (manager-v2-readiness.css). Values are the manager-v2.css tokens; the dark theme
+   follows from the --v2-* values, Arabic from logical properties and the flex direction.
+   The binding list in the disclosure, the problem block and the password's reveal button reuse the readiness and
+   reference rules (.v2-ready__binding, .v2-approve__problem, .v2-ref__password, .v2-ref__reveal). */
+
+/* ---- The Dialog's header with its × (v2/Dialog.tsx, closeButton) */
+.v2-dialog__header { display:flex; align-items:flex-start; gap:var(--v2-space-lg); }
+.v2-dialog__heading { display:grid; flex:1; gap:var(--v2-space-xs); min-width:0; }
+.v2-dialog__close { flex:none; margin-block-start:calc(-1 * var(--v2-space-xs)); margin-inline-end:calc(-1 * var(--v2-space-sm)); }
+
+/* ---- Frame: 720 px, held near the top (the statement appears once a jurisdiction is typed, so the dialog grows
+   downwards instead of jumping); the header and the footer stay in view, the body between them scrolls. */
+.v2-dialog.v2-cdlg { width:min(720px, calc(100% - 2 * var(--v2-space-lg))); max-width:none; max-height:calc(100% - 2 * var(--v2-space-3xl)); margin:var(--v2-space-3xl) auto auto; padding:0; overflow:hidden; overscroll-behavior:contain; }
+/* [open] only: a closed <dialog> must keep the browser's display:none. */
+.v2-dialog.v2-cdlg[open] { display:flex; flex-direction:column; }
+.v2-dialog.v2-cdlg .v2-dialog__content { display:flex; flex:1 1 auto; flex-direction:column; gap:0; min-height:0; }
+.v2-cdlg .v2-dialog__header { flex:none; padding:var(--v2-space-xl) var(--v2-space-xl) var(--v2-space-md); }
+/* The page titles' display face (--v2-font-display), at the section size; above .v2-calc h2 of the page. */
+.v2-dialog.v2-cdlg .v2-dialog__title { margin:0; font:var(--v2-type-section); color:var(--v2-ink); overflow-wrap:anywhere; }
+.v2-dialog.v2-cdlg .v2-dialog__body { margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); overflow-wrap:anywhere; }
+
+.v2-cdlg__form { display:flex; flex:1 1 auto; flex-direction:column; min-height:0; }
+.v2-cdlg__body { display:grid; flex:1 1 auto; align-content:start; gap:var(--v2-space-xl); min-height:0; padding:var(--v2-space-xs) var(--v2-space-xl) var(--v2-space-xl); overflow-y:auto; overscroll-behavior:contain; }
+.v2-cdlg__footer { display:flex; flex:none; flex-wrap:wrap; justify-content:flex-end; gap:var(--v2-space-md); padding:var(--v2-space-lg) var(--v2-space-xl); border-top:1px solid var(--v2-line); background:var(--v2-surface); }
+.v2-cdlg__footer .v2-button { min-height:var(--v2-touch); }
+
+/* ---- Summary card: the amount, its note, the facts in columns, a rule, the price that stays in place. */
+.v2-cdlg__summary { display:grid; gap:var(--v2-space-xs); min-width:0; padding:var(--v2-space-lg) var(--v2-space-xl); border-radius:var(--v2-radius-m); background:var(--v2-gold-wash); }
+.v2-cdlg__summary > p { margin:0; }
+.v2-cdlg .v2-cdlg__amount { font:var(--v2-type-page); letter-spacing:var(--v2-tracking-tight); color:var(--v2-ink); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.v2-cdlg .v2-cdlg__amount-note { font:400 13px/1.45 var(--v2-font-ui); color:var(--v2-ink-2); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.v2-cdlg .v2-cdlg__facts { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--v2-space-lg); margin:var(--v2-space-md) 0 0; padding-block-end:var(--v2-space-lg); border-bottom:1px solid var(--v2-gold-soft); }
+.v2-cdlg .v2-cdlg__facts > div { display:grid; align-content:start; gap:var(--v2-space-xs); min-width:0; }
+.v2-cdlg .v2-cdlg__facts dt { display:flex; align-items:center; gap:6px; font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-cdlg .v2-cdlg__facts dt .v2-icon { color:var(--v2-gold); }
+.v2-cdlg .v2-cdlg__facts dd { margin:0; font:400 13px/1.45 var(--v2-font-ui); color:var(--v2-ink); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.v2-cdlg .v2-cdlg__selling { padding-block-start:var(--v2-space-sm); font:400 13px/1.45 var(--v2-font-ui); color:var(--v2-ink-2); overflow-wrap:anywhere; }
+.v2-cdlg__selling strong { margin-inline-start:var(--v2-space-xs); font-weight:600; color:var(--v2-ink); }
+
+/* ---- « Détails du calcul » / « Détails de l’approbation »: a disclosure row between two rules. */
+.v2-cdlg__details { min-width:0; border-block:1px solid var(--v2-line); }
+.v2-cdlg__details > summary { display:flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-sm); min-height:var(--v2-touch); padding:0 var(--v2-space-xs); list-style:none; font:600 13px/1.3 var(--v2-font-ui); color:var(--v2-ink); cursor:pointer; }
+.v2-cdlg__details > summary::-webkit-details-marker { display:none; }
+.v2-cdlg__details > summary::marker { content:''; }
+.v2-cdlg__details > summary:focus-visible { outline:var(--v2-focus-ring); outline-offset:calc(-1 * var(--v2-focus-offset)); }
+.v2-cdlg__details .v2-approve__details-hint { font:400 12px/1.3 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-cdlg__caret { color:var(--v2-ink-2); }
+/* Open: the caret points down (this transform also replaces the Arabic mirror, which only applies closed). */
+.v2-cdlg__details[open] > summary .v2-cdlg__caret { transform:rotate(90deg); }
+.v2-cdlg__details > dl { margin:0 0 var(--v2-space-md); }
+
+/* ---- Sections: plain headings (a borderless fieldset where the section holds fields), no boxes. */
+.v2-cdlg .v2-cdlg__group { display:grid; gap:var(--v2-space-md); min-width:0; margin:0; padding:0; border:0; }
+.v2-cdlg .v2-cdlg__heading { margin:0; padding:0; font:600 14px/1.4 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-cdlg .v2-cdlg__group > legend.v2-cdlg__heading { margin-block-end:var(--v2-space-md); }
+.v2-cdlg__group-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:var(--v2-space-xs) var(--v2-space-lg); }
+.v2-cdlg .v2-cdlg__hint { margin:0; font:400 12px/1.4 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-cdlg .v2-cdlg__text { margin:0; font:400 13px/1.5 var(--v2-font-ui); color:var(--v2-ink-2); overflow-wrap:anywhere; }
+.v2-cdlg__text strong { font-weight:500; color:var(--v2-ink); }
+.v2-cdlg .v2-cdlg__jurisdiction { max-width:360px; }
+
+/* The statement (French, lang="fr" dir="ltr" in either interface direction), or the sentence that waits for it. */
+.v2-cdlg .v2-cdlg__statement { display:grid; gap:var(--v2-space-md); min-width:0; margin:0; padding:var(--v2-space-lg); border-radius:var(--v2-radius-m); background:var(--v2-surface-2); font:400 13px/1.55 var(--v2-font-ui); color:var(--v2-ink); overflow-wrap:anywhere; }
+.v2-cdlg .v2-cdlg__statement > p { margin:0; }
+.v2-cdlg p.v2-cdlg__statement { color:var(--v2-ink-2); }
+
+/* ---- Phones: a full-height sheet; the facts stack; both actions full width,
+   « Annuler » above the primary action. */
+@media (max-width:767px) {
+  .v2-dialog.v2-cdlg { inset:0; width:100%; height:100%; height:100dvh; max-height:none; margin:0; border-radius:0; box-shadow:none; }
+  .v2-cdlg .v2-dialog__header { padding:var(--v2-space-lg) var(--v2-space-lg) var(--v2-space-md); }
+  .v2-cdlg__body { gap:var(--v2-space-xl); padding:var(--v2-space-xs) var(--v2-space-lg) var(--v2-space-lg); }
+  .v2-cdlg__footer { flex-direction:column; gap:var(--v2-space-sm); padding:var(--v2-space-md) var(--v2-space-lg) calc(var(--v2-space-md) + env(safe-area-inset-bottom)); }
+  .v2-cdlg__footer .v2-button { width:100%; }
+  .v2-cdlg__summary { padding:var(--v2-space-lg); }
+  .v2-cdlg .v2-cdlg__facts { grid-template-columns:minmax(0, 1fr); gap:var(--v2-space-md); }
+  .v2-cdlg__selling strong { display:block; margin-inline-start:0; }
+  .v2-cdlg__details .v2-approve__details-hint { display:none; }
+  .v2-cdlg .v2-cdlg__jurisdiction { max-width:none; }
+}
+
+/* Forced colours drop the card and box backgrounds: a border keeps their edges. */
+@media (forced-colors:active) {
+  .v2-cdlg__summary, .v2-cdlg .v2-cdlg__statement { border:1px solid CanvasText; }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .v2-cdlg__caret { transition:transform var(--v2-motion-hover) ease-out; }
+}

@@ -1,0 +1,21 @@
+.v2-dashboard { display:grid; gap:24px; }
+.v2-dashboard__metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+.v2-dashboard__metric, .v2-dashboard__panel { background:var(--v2-surface); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); padding:20px; min-width:0; }
+.v2-dashboard__metric { display:grid; gap:12px; }
+.v2-dashboard__metric strong { font-size:2rem; }
+.v2-dashboard__columns { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; }
+.v2-dashboard__panel h2 { margin:0; font-size:1.25rem; }
+.v2-dashboard__panel p { color:var(--v2-ink-2); overflow-wrap:anywhere; }
+.v2-dashboard__panel ul { list-style:none; padding:0; margin:0 0 16px; }
+.v2-dashboard__panel li { display:flex; justify-content:space-between; gap:12px; align-items:start; padding:14px 0; border-bottom:1px solid var(--v2-line); overflow-wrap:anywhere; }
+.v2-dashboard__panel li p { margin:4px 0 0; }
+.v2-dashboard__attention > div { min-width:0; }
+.v2-dashboard__attention-action { flex:none; white-space:nowrap; }
+.v2-dashboard__panel a { color:inherit; }
+.v2-dashboard__panel a:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-dashboard__links { display:grid; margin-top:16px; }
+.v2-dashboard__links > * { display:flex; align-items:center; min-height:44px; padding:10px 0; border-top:1px solid var(--v2-line); overflow-wrap:anywhere; }
+@media (max-width:1023px) { .v2-dashboard__metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:767px) { .v2-dashboard__panel li { flex-wrap:wrap; } }
+/* The sub-sections of an action panel. */
+.v2-dashboard__subhead { margin:16px 0 4px; font:var(--v2-type-label); color:var(--v2-ink); }

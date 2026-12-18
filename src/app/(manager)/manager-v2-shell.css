@@ -1,0 +1,189 @@
+/* Manager shell and navigation. Loaded only by the Manager layout, after
+   manager-v2.css, whose --v2-* tokens it uses. It follows the design's sidebar
+   and bottom bar components, its layouts at 1440, 1024, 768, 390 and 320 px and
+   the « Plus » sheet, and its grid. Values without a token (20 px gaps, 6 px tab
+   radius, 248 px sidebar, bar heights) are the design's own values. */
+
+.manager-body:has(.v2-shell) { background:var(--v2-canvas); }
+.v2-shell { min-height:100svh; background:var(--v2-canvas); color:var(--v2-ink); }
+.v2-shell__workspace { min-width:0; }
+.v2-shell__error { margin:var(--v2-space-xs) 0 0; padding:var(--v2-space-sm) var(--v2-space-md); border-radius:var(--v2-radius-s); background:var(--v2-danger-wash); color:var(--v2-danger); font:500 13px/1.4 var(--v2-font-ui); }
+
+/* ---- Skip link (not part of the visual design) --------------------------- */
+.v2-skip-link { position:absolute; z-index:100; top:var(--v2-space-sm); inset-inline-start:var(--v2-space-sm); padding:var(--v2-space-sm) var(--v2-space-md); border-radius:var(--v2-radius-s); background:var(--v2-ink); color:var(--v2-on-ink); font:600 14px/1.3 var(--v2-font-ui); text-decoration:none; transform:translateY(calc(-100% - 2 * var(--v2-space-lg))); }
+.v2-skip-link:focus { transform:none; outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-shell__main:focus { outline:none; }
+
+/* ---- Sidebar, shown from 1024 px and inside the tablet drawer ------------ */
+.v2-shell__sidebar { display:none; }
+.v2-sidebar { display:flex; flex-direction:column; gap:20px; min-height:100%; padding:var(--v2-space-xl) var(--v2-space-lg); }
+.v2-sidebar__brand { display:flex; flex-direction:column; gap:2px; padding:0 var(--v2-space-md) var(--v2-space-sm); }
+.v2-sidebar__wordmark { font:400 24px/1 var(--v2-font-display); letter-spacing:-0.3px; color:var(--v2-ink); }
+/* One line, as designed: the 194 px subtitle runs 2 px into the brand's end padding. */
+.v2-sidebar__subtitle { font:400 12px/1.25 var(--v2-font-ui); color:var(--v2-ink-2); white-space:nowrap; }
+.v2-sidebar__nav, .v2-nav-group, .v2-nav-list { display:flex; flex-direction:column; gap:2px; }
+.v2-nav-list { margin:0; padding:0; list-style:none; }
+.v2-nav-group__label { margin:0; padding:var(--v2-space-lg) var(--v2-space-md) 6px; font:600 12px/1.25 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-sidebar__footer { display:flex; flex-direction:column; gap:2px; margin-top:auto; padding-top:var(--v2-space-md); border-top:1px solid var(--v2-line); }
+
+/* Navigation items: default, active and upcoming */
+.v2-nav-item { display:flex; align-items:center; gap:var(--v2-space-md); width:100%; min-height:var(--v2-control-h); margin:0; padding:0 var(--v2-space-md); border:0; border-radius:var(--v2-radius-s); background:none; color:var(--v2-ink); font:500 14px/1.3 var(--v2-font-ui); text-align:start; text-decoration:none; cursor:pointer; }
+.v2-nav-item .v2-icon { color:var(--v2-ink-2); }
+.v2-nav-item__label { flex:1; min-width:0; }
+.v2-nav-item[aria-disabled='true'] { color:var(--v2-ink-2); cursor:not-allowed; }
+.v2-nav-item[aria-disabled='true'] .v2-icon { color:var(--v2-ink-3); }
+.v2-nav-item[aria-current] { padding-inline-start:10px; border-inline-start:2px solid var(--v2-gold-soft); background:var(--v2-surface); font-weight:600; }
+.v2-nav-item[aria-current] .v2-icon { color:var(--v2-ink); }
+.v2-nav-item:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+
+/* ---- Top bar ------------------------------------------------------------- */
+.v2-topbar { display:flex; align-items:center; gap:var(--v2-space-sm); }
+.v2-topbar__end { display:flex; align-items:center; gap:var(--v2-space-md); margin-inline-start:auto; }
+.v2-topbar__wordmark { font:400 22px/1 var(--v2-font-display); color:var(--v2-ink); white-space:nowrap; }
+.v2-topbar__icon-button { display:inline-flex; flex:none; align-items:center; justify-content:center; width:var(--v2-touch); height:var(--v2-touch); padding:0; border:0; border-radius:var(--v2-radius-s); background:none; color:var(--v2-ink); cursor:pointer; }
+.v2-topbar__icon-button:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-topbar__menu, .v2-topbar__scope, .v2-breadcrumbs { display:none; }
+/* The theme menu, from 768 px; below, the « Plus » sheet has it. */
+.v2-topbar__theme { display:flex; }
+/* The language switch, from 768 px like the theme menu; below, the « Plus » sheet has both. */
+.v2-topbar__language { display:flex; }
+/* The switch and, while the Arabic is provisional, its « non relu » marker. */
+.v2-language-switch { display:inline-flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-xs) var(--v2-space-sm); }
+.v2-review-badge { white-space:nowrap; }
+
+/* Breadcrumbs: 13 px, v2-ink-2, caret separators, current page in v2-ink 600 */
+.v2-breadcrumbs { min-width:0; }
+.v2-breadcrumbs ol { display:flex; align-items:center; gap:var(--v2-space-sm); min-width:0; margin:0; padding:0; list-style:none; }
+.v2-breadcrumbs li { display:flex; align-items:center; gap:var(--v2-space-sm); min-width:0; font:500 13px/1.3 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-breadcrumbs li:last-child > :last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.v2-breadcrumbs__separator { color:var(--v2-ink-3); }
+.v2-breadcrumbs a { display:inline-flex; align-items:center; min-height:var(--v2-control-h); border-radius:var(--v2-radius-s); color:inherit; text-decoration:none; }
+.v2-breadcrumbs a:hover { color:var(--v2-ink); text-decoration:underline; text-underline-offset:3px; }
+.v2-breadcrumbs a:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-breadcrumbs [aria-current='page'] { color:var(--v2-ink); font-weight:600; }
+
+/* Account menu: desktop trigger "Propriétaire", user-circle below 1024 px */
+.v2-account { position:relative; }
+.v2-account__trigger { display:inline-flex; align-items:center; gap:var(--v2-space-sm); min-height:var(--v2-control-h); padding:0 var(--v2-space-sm) 0 var(--v2-space-xs); border:0; border-radius:var(--v2-radius-s); background:none; color:var(--v2-ink); font:600 13px/1.3 var(--v2-font-ui); cursor:pointer; }
+.v2-account__trigger:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-account__avatar { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:6px; background:var(--v2-ink); color:var(--v2-on-ink); }
+.v2-account__caret { color:var(--v2-ink-2); }
+.v2-account__compact { display:none; }
+/* The open menu and a failed sign-out's message stack below the trigger, the message first. */
+.v2-account__popover { position:absolute; z-index:40; top:calc(100% + var(--v2-space-xs)); inset-inline-end:0; display:flex; flex-direction:column; align-items:flex-end; gap:var(--v2-space-xs); }
+.v2-account__panel { width:248px; max-width:calc(100vw - 2 * var(--v2-space-md)); padding:6px; border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); box-shadow:var(--v2-shadow-float); }
+.v2-account__note { display:flex; flex-direction:column; gap:1px; margin:0 0 6px; padding:var(--v2-space-sm) 10px 10px; border-bottom:1px solid var(--v2-line); }
+.v2-account__note strong { font:600 13px/1.3 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-account__note span { font:400 12px/1.3 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-account__menu { margin:0; padding:0; list-style:none; }
+.v2-account__error { width:max-content; max-width:240px; margin:0; }
+
+/* ---- Main region (the grid's margins: 40 / 32 / 24 / 16 / 12) ------------ */
+.v2-shell .v2-shell__main { max-width:1272px; margin:0; padding:var(--v2-space-2xl) var(--v2-space-2xl) var(--v2-space-3xl); }
+
+/* ---- Tablet drawer (768–1023 px): the sidebar in a V2 Dialog ------------- */
+.v2-dialog.v2-drawer { width:min(300px, calc(100% - 2 * var(--v2-space-xl))); height:100%; max-width:none; max-height:none; margin:0; inset-inline-end:auto; padding:0; border-radius:0; background:var(--v2-surface-2); overflow-y:auto; }
+.v2-drawer .v2-dialog__content { gap:0; min-height:100%; }
+.v2-drawer .v2-dialog__title { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.v2-drawer__body { position:relative; display:flex; flex:1; flex-direction:column; }
+.v2-drawer .v2-sidebar { flex:1; }
+.v2-drawer .v2-sidebar__brand { padding-inline-end:52px; }
+.v2-drawer__close { position:absolute; top:var(--v2-space-lg); inset-inline-end:var(--v2-space-sm); }
+
+/* ---- Mobile bottom bar and Plus sheet, below 768 px ---------------------- */
+.v2-bottom-nav { display:none; }
+.v2-bottom-nav__list { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); height:56px; margin:0; padding:0; list-style:none; }
+.v2-tab { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:100%; height:100%; min-width:0; margin:0; padding:0 2px; border:0; border-radius:6px; background:none; color:var(--v2-ink-2); font:500 12px/1.25 var(--v2-font-ui); text-decoration:none; cursor:pointer; }
+.v2-tab .v2-icon { color:var(--v2-ink-3); }
+.v2-tab__label { max-width:100%; white-space:nowrap; }
+.v2-tab[aria-disabled='true'] { cursor:not-allowed; }
+.v2-tab[aria-current], .v2-tab--plus[aria-expanded='true'] { background:var(--v2-gold-wash); color:var(--v2-gold); font-weight:600; }
+.v2-tab[aria-current] .v2-icon, .v2-tab--plus[aria-expanded='true'] .v2-icon { color:var(--v2-gold); }
+.v2-tab--plus, .v2-tab--plus .v2-icon { color:var(--v2-ink); }
+/* While the sheet is open, Produits loses its wash and Plus takes it. */
+.v2-bottom-nav:has(.v2-tab--plus[aria-expanded='true']) .v2-tab[aria-current] { background:none; color:var(--v2-ink); font-weight:500; }
+.v2-bottom-nav:has(.v2-tab--plus[aria-expanded='true']) .v2-tab[aria-current] .v2-icon { color:var(--v2-ink); }
+.v2-tab:focus-visible { outline:var(--v2-focus-ring); outline-offset:calc(-1 * var(--v2-focus-offset)); }
+
+/* The sheet is a V2 Dialog (modal, top layer) above the bar. Its backdrop
+   dims everything but the bar, which stays visible with "Plus" marked; the
+   bar is inert, so a tap on it lands on the backdrop and closes the sheet. */
+.v2-dialog.v2-sheet { inset:auto 0 calc(72px + env(safe-area-inset-bottom)); width:100%; max-width:none; max-height:calc(100svh - 128px - env(safe-area-inset-bottom)); margin:0; padding:0; overflow-y:auto; border-radius:var(--v2-radius-l) var(--v2-radius-l) 0 0; box-shadow:0 -8px 24px color-mix(in srgb, var(--v2-shadow-ink, var(--v2-ink)) 8%, transparent); }
+/* Clear over the bar's 72 px and its 1 px top border; the sheet covers the rest of that edge. */
+.v2-dialog.v2-sheet::backdrop { background:linear-gradient(to top, transparent calc(73px + env(safe-area-inset-bottom)), var(--v2-scrim) 0); }
+/* Grabber, then the title row ("Plus" and the close button), then the list; the content fills the box. */
+.v2-sheet .v2-dialog__content { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:center; gap:var(--v2-space-xs) 0; padding:var(--v2-space-sm) var(--v2-space-lg) var(--v2-space-lg); }
+.v2-sheet .v2-dialog__content::before { content:''; grid-column:1 / -1; justify-self:center; width:36px; height:4px; margin:var(--v2-space-xs) 0 var(--v2-space-sm); border-radius:2px; background:var(--v2-line-strong); }
+.v2-sheet .v2-dialog__title { font:400 22px/1 var(--v2-font-display); color:var(--v2-ink); }
+.v2-sheet .v2-nav-list { grid-column:1 / -1; gap:var(--v2-space-xs); }
+.v2-sheet .v2-nav-group { grid-column:1 / -1; }
+.v2-sheet .v2-nav-group__label { padding:var(--v2-space-sm) 0 2px; }
+.v2-sheet .v2-nav-item { min-height:48px; }
+/* The appearance of this browser, between the title row and the destinations. */
+.v2-sheet__prefs { grid-column:1 / -1; display:flex; flex-direction:column; align-items:stretch; gap:var(--v2-space-sm); margin:var(--v2-space-sm) 0; padding:var(--v2-space-md); border-radius:var(--v2-radius-m); background:var(--v2-surface-2); }
+.v2-sheet__prefs-title { margin:0; font:600 13px/1.3 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-sheet__prefs-controls { display:flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-sm); }
+
+/* ---- Breakpoints --------------------------------------------------------- */
+@media (min-width:1024px) {
+  .v2-shell { display:grid; grid-template-columns:248px minmax(0, 1fr); }
+  .v2-shell__sidebar { position:sticky; top:0; display:block; align-self:start; height:100svh; overflow-y:auto; border-inline-end:1px solid var(--v2-line); background:var(--v2-surface-2); }
+  .v2-topbar { height:64px; padding:0 var(--v2-space-2xl); border-bottom:1px solid var(--v2-line); }
+  .v2-topbar__wordmark { display:none; }
+  .v2-breadcrumbs { display:block; }
+}
+@media (min-width:1280px) {
+  .v2-topbar { padding-inline:40px; }
+  .v2-topbar__scope { display:inline-flex; }
+  .v2-shell .v2-shell__main { padding-inline:40px; }
+}
+@media (max-width:1023px) {
+  .v2-topbar { height:64px; padding:0 var(--v2-space-lg) 0 var(--v2-space-sm); border-bottom:1px solid var(--v2-line); background:var(--v2-surface-2); }
+  .v2-topbar__menu { display:inline-flex; }
+  .v2-account__avatar, .v2-account__label, .v2-account__caret { display:none; }
+  .v2-account__compact { display:block; }
+  .v2-account__trigger { justify-content:center; width:var(--v2-touch); min-height:var(--v2-touch); padding:0; }
+  .v2-shell .v2-shell__main { padding:var(--v2-space-xl) var(--v2-space-xl) var(--v2-space-3xl); }
+}
+@media (max-width:767px) {
+  .v2-topbar__theme, .v2-topbar__language { display:none; }
+  .v2-topbar { height:56px; padding:0 var(--v2-space-sm) 0 var(--v2-space-lg); }
+  .v2-topbar__menu { display:none; }
+  .v2-topbar__wordmark { font-size:20px; }
+  .v2-shell .v2-shell__main { padding:var(--v2-space-lg) var(--v2-space-lg) calc(72px + var(--v2-space-2xl) + env(safe-area-inset-bottom)); }
+  .v2-bottom-nav { position:fixed; z-index:30; inset-inline:0; bottom:0; display:block; padding:6px var(--v2-space-sm) calc(10px + env(safe-area-inset-bottom)); border-top:1px solid var(--v2-line); background:var(--v2-surface); }
+}
+@media (max-width:359px) {
+  .v2-shell .v2-shell__main { padding-inline:var(--v2-space-md); }
+}
+@media (pointer:coarse) {
+  .v2-nav-item { min-height:var(--v2-touch); }
+}
+@media (hover:hover) {
+  .v2-nav-item:is(a[href], button):not([aria-disabled='true']):hover, .v2-account__trigger:hover { background:var(--v2-surface); }
+  .v2-topbar__icon-button:hover { background:var(--v2-surface); }
+}
+
+/* ---- Forced colours: backgrounds and shadows drop; keep the states visible */
+@media (forced-colors:active) {
+  .v2-nav-item[aria-disabled='true'], .v2-tab[aria-disabled='true'], .v2-nav-item[aria-disabled='true'] .v2-icon, .v2-tab[aria-disabled='true'] .v2-icon { color:GrayText; }
+  .v2-tab[aria-current], .v2-tab--plus[aria-expanded='true'] { forced-color-adjust:none; background:Highlight; color:HighlightText; }
+  .v2-tab[aria-current] .v2-icon, .v2-tab--plus[aria-expanded='true'] .v2-icon { color:HighlightText; }
+  .v2-bottom-nav:has(.v2-tab--plus[aria-expanded='true']) .v2-tab[aria-current], .v2-bottom-nav:has(.v2-tab--plus[aria-expanded='true']) .v2-tab[aria-current] .v2-icon { background:Canvas; color:CanvasText; }
+  .v2-sheet, .v2-account__panel, .v2-skip-link { border:1px solid CanvasText; }
+}
+
+/* ---- Motion (panels 200 ms ease-out, transform and opacity only) --------- */
+@keyframes v2-drawer-in { from { transform:translateX(-100%); } }
+/* In Arabic the drawer is on the right, so it slides in from the right. */
+@keyframes v2-drawer-in-rtl { from { transform:translateX(100%); } }
+@keyframes v2-sheet-in { from { transform:translateY(100%); } }
+@keyframes v2-fade-in { from { opacity:0; } }
+@media (prefers-reduced-motion:no-preference) {
+  .v2-dialog.v2-drawer[open] { animation:v2-drawer-in var(--v2-motion-panel) ease-out; }
+  [dir='rtl'] .v2-dialog.v2-drawer[open] { animation-name:v2-drawer-in-rtl; }
+  .v2-dialog.v2-sheet[open] { animation:v2-sheet-in var(--v2-motion-panel) ease-out; }
+  .v2-dialog.v2-sheet[open]::backdrop { animation:v2-fade-in var(--v2-motion-panel) ease-out; }
+  .v2-account__panel { animation:v2-panel-in var(--v2-motion-panel) ease-out; }
+  .v2-nav-item, .v2-tab, .v2-topbar__icon-button, .v2-account__trigger { transition:background-color var(--v2-motion-hover) ease-out; }
+}

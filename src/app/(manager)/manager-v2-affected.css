@@ -1,0 +1,47 @@
+/* The affected approved prices list in the reference dialogs and in the « Utilisé par » panel of « Cours de l’or ». */
+/* --v2-* tokens only: the dark theme comes with them, the component has no colour of its own. Logical properties: the
+   same rules mirror in Arabic. Below 421 px of list width (the 390 px bottom sheet, the gold page's panel) the price stays
+   under the name and « deviendra périmée » is left to the dialog's own text, said once. */
+
+.v2-affected { display:grid; gap:var(--v2-space-sm); min-width:0; container:v2-affected / inline-size; }
+.v2-affected__title { margin:0; font:600 13px/1.3 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-affected__hint { margin:0; font:var(--v2-type-meta); font-weight:400; color:var(--v2-ink-2); }
+
+.v2-affected__loading { display:grid; gap:var(--v2-space-sm); }
+.v2-affected__skeleton { display:grid; gap:var(--v2-space-sm); padding-block-start:var(--v2-space-xs); }
+.v2-affected__skeleton > span { display:block; block-size:10px; border-radius:var(--v2-radius-s); background:var(--v2-surface-3); }
+.v2-affected__skeleton > span:first-child { inline-size:min(320px, 70%); }
+.v2-affected__skeleton > span:last-child { inline-size:min(260px, 55%); }
+
+.v2-affected__list { margin:0; padding:0; list-style:none; border-block-start:1px solid var(--v2-line); }
+.v2-affected__item { display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; column-gap:var(--v2-space-md); padding-block:var(--v2-space-md); border-block-end:1px solid var(--v2-line); }
+.v2-affected__marker { color:var(--v2-ink-2); flex:none; }
+.v2-affected__body { display:grid; gap:2px; min-width:0; }
+.v2-affected__name { font:600 14px/1.35 var(--v2-font-ui); color:var(--v2-ink); overflow-wrap:anywhere; }
+.v2-affected__meta { font:400 12px/1.4 var(--v2-font-ui); color:var(--v2-ink-2); overflow-wrap:anywhere; }
+.v2-affected__status { font:600 12px/1.3 var(--v2-font-ui); color:var(--v2-warning); white-space:nowrap; text-align:end; }
+
+.v2-affected__more { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--v2-space-sm) var(--v2-space-md); }
+.v2-affected__rest { margin:0; font:400 12px/1.4 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-affected__more .v2-button { min-block-size:var(--v2-touch); margin-inline-start:auto; }
+.v2-affected__more .v2-button[aria-expanded='true'] .v2-icon { transform:rotate(180deg); }
+
+.v2-affected__none { display:flex; align-items:flex-start; gap:var(--v2-space-md); margin:0; padding:var(--v2-space-md) var(--v2-space-lg); border-radius:var(--v2-radius-m); background:var(--v2-success-wash); color:var(--v2-ink); font:400 13px/1.5 var(--v2-font-ui); }
+.v2-affected__none-icon { flex:none; margin-block-start:1px; color:var(--v2-success); }
+
+.v2-affected .v2-alert__actions .v2-button { min-block-size:var(--v2-touch); }
+
+.v2-affected--panel .v2-affected__list { border-block-start:0; }
+.v2-affected--panel .v2-affected__item:last-child { border-block-end:0; }
+
+@container v2-affected (max-width: 420px) {
+  .v2-affected__item { grid-template-columns:auto minmax(0, 1fr); }
+  .v2-affected__status { display:none; }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .v2-affected__skeleton > span { animation:v2-affected-pulse 1.4s ease-in-out infinite; }
+  .v2-affected__more .v2-button .v2-icon { transition:transform var(--v2-motion-hover) ease-out; }
+}
+
+@keyframes v2-affected-pulse { 50% { opacity:0.55; } }

@@ -1,0 +1,214 @@
+/* Approval readiness of a calculated-price draft, with the owner's recorded
+   decisions and their controls.
+   This section has no design of its own, so it follows the V2 components
+   and the calculated-price page. Colour marks the icons and borders
+   only; every state is also written out in text. */
+
+.v2-ready { display:grid; gap:var(--v2-space-lg); min-width:0; }
+.v2-calc__readiness { display:grid; gap:var(--v2-space-sm); min-width:0; }
+.v2-calc__readiness-status { margin:0; font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-ready__head { display:grid; gap:var(--v2-space-xs); }
+.v2-ready__head > p:not(.v2-calc__eyebrow) { margin:0; max-width:72ch; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-ready__head > .v2-ready__meta { font:var(--v2-type-meta); }
+
+.v2-ready__verdict { display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--v2-space-md); align-items:start; padding:var(--v2-space-md) var(--v2-space-lg); border:1px solid var(--v2-line-strong); border-inline-start-width:4px; border-radius:var(--v2-radius-m); background:var(--v2-surface-2); }
+.v2-ready__verdict--blocked { border-color:var(--v2-danger); background:var(--v2-danger-wash); }
+.v2-ready__verdict--owner_decision { border-color:var(--v2-warning); background:var(--v2-warning-wash); }
+.v2-ready__verdict--technical_review { border-color:var(--v2-info); background:var(--v2-info-wash); }
+.v2-ready__verdict-icon { margin-top:2px; color:var(--v2-ink); }
+.v2-ready__verdict--blocked .v2-ready__verdict-icon { color:var(--v2-danger); }
+.v2-ready__verdict-title { margin:0; font:var(--v2-type-label); font-size:18px; color:var(--v2-ink); }
+.v2-ready__verdict-text { margin:var(--v2-space-xs) 0 0; font:var(--v2-type-body); color:var(--v2-ink); }
+.v2-ready__subject { margin:var(--v2-space-xs) 0 0; font:var(--v2-type-meta); color:var(--v2-ink-2); }
+
+/* Secondary: identifiers and SHA-256 bindings, collapsed by default, kept in full for audit. */
+.v2-ready__details { min-width:0; border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); }
+.v2-ready__details > summary { display:flex; align-items:center; gap:var(--v2-space-sm); min-height:var(--v2-touch); padding:var(--v2-space-sm) var(--v2-space-md); font:var(--v2-type-label); color:var(--v2-ink); cursor:pointer; border-radius:var(--v2-radius-m); }
+.v2-ready__details > summary::-webkit-details-marker { display:none; }
+/* The native marker is gone with display:flex; this chevron shows the open or closed state. */
+.v2-ready__summary-icon { flex:none; color:var(--v2-ink-2); }
+@media (prefers-reduced-motion:no-preference) { .v2-ready__summary-icon { transition:transform var(--v2-motion-hover) ease-out; } }
+.v2-ready__details[open] > summary .v2-ready__summary-icon { transform:rotate(180deg); }
+.v2-ready__details > summary:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-ready__details-body { display:grid; gap:var(--v2-space-md); padding:0 var(--v2-space-md) var(--v2-space-md); min-width:0; }
+.v2-ready__details-body > p { margin:0; font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-ready__details-body > .v2-ready__details-title { font:var(--v2-type-label); color:var(--v2-ink); }
+.v2-ready__raw { display:block; font:var(--v2-type-meta); color:var(--v2-ink-2); word-break:break-all; }
+
+.v2-ready__facts, .v2-ready__binding { display:grid; margin:0; border-top:1px solid var(--v2-line); }
+.v2-ready__facts > div, .v2-ready__binding > div { display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:var(--v2-space-sm); align-items:baseline; padding:var(--v2-space-sm) 0; border-bottom:1px solid var(--v2-line); }
+.v2-ready dt { font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-ready dd { margin:0; font:var(--v2-type-body); color:var(--v2-ink); overflow-wrap:anywhere; font-variant-numeric:tabular-nums; min-width:0; }
+.v2-ready__digest { font-family:ui-monospace, SFMono-Regular, Consolas, monospace; font-size:13px; line-height:1.45; word-break:break-all; color:var(--v2-ink); }
+
+.v2-ready__compare { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--v2-space-md); margin:0; }
+.v2-ready__compare > div { display:grid; gap:2px; align-content:start; padding:var(--v2-space-md); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); min-width:0; }
+
+.v2-ready__block { display:grid; gap:var(--v2-space-md); min-width:0; }
+.v2-ready__block > p { margin:0; max-width:80ch; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-ready__checks, .v2-ready__blockers, .v2-ready__lines, .v2-ready__earlier { display:grid; gap:var(--v2-space-sm); margin:0; padding:0; list-style:none; }
+
+.v2-ready__check { display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--v2-space-sm); align-items:start; padding:var(--v2-space-sm) var(--v2-space-md); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); min-width:0; }
+.v2-ready__check-icon { margin-top:2px; color:var(--v2-ink-2); }
+.v2-ready__check--satisfied .v2-ready__check-icon { color:var(--v2-success); }
+.v2-ready__check--warning .v2-ready__check-icon, .v2-ready__check--owner_decision .v2-ready__check-icon { color:var(--v2-warning); }
+.v2-ready__check--blocked { border-inline-start:3px solid var(--v2-danger); }
+.v2-ready__check--blocked .v2-ready__check-icon { color:var(--v2-danger); }
+.v2-ready__check-body { display:grid; gap:2px; min-width:0; }
+.v2-ready__check-title { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--v2-space-xs) var(--v2-space-md); margin:0; font:var(--v2-type-label); color:var(--v2-ink); }
+.v2-ready__outcome { font:var(--v2-type-meta); font-weight:600; color:var(--v2-ink); }
+.v2-ready__check-text { margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); overflow-wrap:anywhere; }
+
+.v2-ready__blockers > li { display:grid; gap:2px; padding:var(--v2-space-sm) var(--v2-space-md); border-inline-start:3px solid var(--v2-danger); border-radius:var(--v2-radius-s); background:var(--v2-surface-2); min-width:0; }
+/* Keyed by outcome, so a decision left to the owner never looks like a hard blocker and the reverse. */
+.v2-ready__blockers > li[data-outcome="owner_decision"] { border-inline-start-color:var(--v2-warning); }
+
+.v2-ready__line { display:grid; gap:var(--v2-space-sm); padding:var(--v2-space-md); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); min-width:0; }
+.v2-ready__line-title { margin:0; font:var(--v2-type-label); color:var(--v2-ink); }
+.v2-ready__line > dl { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,.8fr); gap:var(--v2-space-md); margin:0; }
+.v2-ready__line > dl > div { display:grid; gap:2px; align-content:start; min-width:0; }
+.v2-ready__review { font-weight:600; }
+.v2-ready__note { margin:0; padding:var(--v2-space-sm) var(--v2-space-md); border-radius:var(--v2-radius-m); background:var(--v2-surface-2); font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-ready__block > .v2-ready__note { font:var(--v2-type-meta); }
+
+.v2-ready__earlier-item { display:grid; gap:2px; padding:var(--v2-space-sm) var(--v2-space-md); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); min-width:0; }
+
+/* Recorded decisions. "Décision enregistrée" is told apart from "Vérifié" by its text and icon. */
+.v2-ready__check--recorded .v2-ready__check-icon { color:var(--v2-info); }
+.v2-ready__states { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:var(--v2-space-sm); margin:0; }
+.v2-ready__states > div { display:grid; gap:2px; align-content:start; padding:var(--v2-space-sm) var(--v2-space-md); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); min-width:0; }
+.v2-ready__states > div[data-state="approved"] { border-style:dashed; }
+.v2-ready__line[data-review="resolved"] { border-inline-start:3px solid var(--v2-info); }
+.v2-ready__line[data-review="unresolved"], .v2-ready__line[data-review="correction_required"], .v2-ready__line[data-review="inconsistent"] { border-inline-start:3px solid var(--v2-danger); }
+.v2-ready__review-record { display:grid; gap:var(--v2-space-xs); min-width:0; }
+.v2-ready__review-record:empty { display:none; }
+.v2-ready__review-record > dl { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr); gap:var(--v2-space-md); margin:0; padding-top:var(--v2-space-sm); border-top:1px solid var(--v2-line); }
+.v2-ready__review-record > dl > div { display:grid; gap:2px; align-content:start; min-width:0; }
+.v2-ready__free-text { white-space:pre-wrap; unicode-bidi:isolate; }
+.v2-ready__action { display:flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-sm) var(--v2-space-md); min-width:0; }
+/* 44 px at every width, like the editor's actions and the section's disclosure. */
+.v2-ready__action .v2-button { min-height:var(--v2-touch); }
+.v2-ready__action-status { margin:0; font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-ready__action-status:empty { display:none; }
+/* Focus lands here after the owner records the acknowledgement. */
+.v2-ready__focus-target { display:grid; min-width:0; border-radius:var(--v2-radius-m); }
+.v2-ready__focus-target:focus { outline:none; }
+.v2-ready__focus-target:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-ready__recorded { display:grid; gap:var(--v2-space-xs); padding:var(--v2-space-md); border:1px solid var(--v2-line); border-inline-start:3px solid var(--v2-info); border-radius:var(--v2-radius-m); background:var(--v2-surface); min-width:0; }
+.v2-ready__statement { display:grid; gap:var(--v2-space-sm); margin:0; padding:var(--v2-space-sm) var(--v2-space-md); border-inline-start:3px solid var(--v2-line-strong); background:var(--v2-surface-2); min-width:0; }
+.v2-ready__statement > p { margin:0; font:var(--v2-type-body); color:var(--v2-ink); overflow-wrap:anywhere; }
+.v2-ready__dialog form { display:grid; gap:var(--v2-space-md); min-width:0; }
+.v2-ready__dialog .v2-dialog__content { display:grid; gap:var(--v2-space-md); }
+.v2-ready__binding--dialog > div { grid-template-columns:minmax(0,180px) minmax(0,1fr); }
+.v2-ready__included { display:grid; gap:var(--v2-space-sm); margin:0; padding:0; border:0; min-width:0; }
+.v2-ready__included > legend { padding:0; margin-bottom:var(--v2-space-xs); font:var(--v2-type-label); color:var(--v2-ink); }
+/* The approval dialog and the approval record. */
+.v2-ready__stale { display:grid; gap:2px; margin:0; padding-inline-start:var(--v2-space-lg); font:var(--v2-type-body); color:var(--v2-ink); }
+.v2-approve__price { grid-template-columns:repeat(2, minmax(0,1fr)); }
+.v2-approve__tax, .v2-approve__identity { display:grid; gap:var(--v2-space-sm); margin:0; padding:var(--v2-space-md); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); min-width:0; }
+.v2-approve__tax > legend, .v2-approve__identity > legend { padding:0 var(--v2-space-xs); font:var(--v2-type-label); color:var(--v2-ink); }
+.v2-approve__readonly { margin:0; font:var(--v2-type-body); color:var(--v2-ink); overflow-wrap:anywhere; }
+.v2-approve__statement { display:grid; gap:var(--v2-space-xs); min-width:0; }
+/* The approval dialog's actions: 44 px at every width. */
+.v2-approve__dialog .v2-dialog__actions .v2-button { min-height:var(--v2-touch); }
+
+@media (max-width:1279px) {
+  .v2-ready__line > dl, .v2-ready__review-record > dl, .v2-ready__states { grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+@media (max-width:1023px) {
+  .v2-ready__compare, .v2-approve__price { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:767px) {
+  .v2-ready__verdict { padding:var(--v2-space-md); }
+  .v2-ready__facts > div, .v2-ready__binding > div, .v2-ready__line > dl, .v2-ready__review-record > dl, .v2-ready__states { grid-template-columns:minmax(0,1fr); gap:2px; }
+  .v2-ready__line > dl { gap:var(--v2-space-sm); }
+}
+
+/* The summary at the top of the approval and activation dialogs. */
+.v2-approve__problem:focus { outline:none; }
+.v2-approve__problem:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-approve__summary { display:grid; gap:2px; padding:var(--v2-space-md); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface-2); min-width:0; }
+.v2-approve__summary > p { margin:0; }
+.v2-approve__amount { font:var(--v2-type-page); color:var(--v2-ink); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.v2-approve__amount-note, .v2-approve__selling { font:var(--v2-type-body); color:var(--v2-ink-2); overflow-wrap:anywhere; }
+.v2-approve__facts { display:grid; gap:var(--v2-space-xs); margin:0; min-width:0; }
+.v2-approve__facts > div { display:grid; grid-template-columns:minmax(0,180px) minmax(0,1fr); gap:var(--v2-space-sm); }
+.v2-approve__facts dt { font:var(--v2-type-meta); color:var(--v2-ink-2); }
+.v2-approve__facts dd { margin:0; font:var(--v2-type-body); color:var(--v2-ink); overflow-wrap:anywhere; }
+.v2-approve__details { border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); min-width:0; }
+.v2-approve__details > summary { display:flex; align-items:center; flex-wrap:wrap; gap:var(--v2-space-xs); min-height:var(--v2-touch); padding:0 var(--v2-space-md); font:var(--v2-type-label); color:var(--v2-ink); cursor:pointer; }
+.v2-approve__details > summary:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-approve__details > :not(summary) { margin:0 var(--v2-space-md) var(--v2-space-md); }
+.v2-approve__details-hint { font:var(--v2-type-meta); color:var(--v2-ink-2); }
+
+/* The notice of a stale approval and « Ce que le nouveau … change » in the page's
+   main column, under the steps; « Ce qui reste en place » and « Pourquoi « périmée » ? » beside them. */
+.v2-stale { display:grid; gap:var(--v2-space-xl); min-width:0; }
+.v2-stale__notice { display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--v2-space-lg); padding:var(--v2-space-xl); border:1px solid var(--v2-gold-soft); border-radius:var(--v2-radius-m); background:var(--v2-surface); min-width:0; }
+.v2-stale__icon { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--v2-warning-wash); color:var(--v2-warning); }
+.v2-stale__body { display:grid; gap:var(--v2-space-lg); min-width:0; }
+.v2-stale__body p { margin:0; font:var(--v2-type-body); color:var(--v2-ink); overflow-wrap:anywhere; }
+.v2-stale__head { display:flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-sm) var(--v2-space-md); }
+.v2-stale .v2-stale__heading { margin:0; font:400 22px/1.25 var(--v2-font-display); color:var(--v2-ink); }
+.v2-stale__head + .v2-stale__reason { margin-top:calc(-1 * var(--v2-space-sm)); }
+.v2-stale__body p.v2-stale__reason { font:400 15px/1.55 var(--v2-font-ui); }
+.v2-stale__title { font-weight:600; }
+.v2-stale__compare { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:var(--v2-space-lg); max-width:520px; margin:0; padding:var(--v2-space-md) var(--v2-space-lg); border-radius:var(--v2-radius-m); background:var(--v2-surface-2); min-width:0; }
+.v2-stale__compare > dl { display:grid; grid-template-columns:minmax(0,1fr); gap:2px; min-width:0; margin:0; }
+.v2-stale__compare dt { font:var(--v2-type-meta); font-weight:400; color:var(--v2-ink-2); }
+.v2-stale__compare dd { margin:0; font:400 16px/1.4 var(--v2-font-ui); color:var(--v2-ink-2); overflow-wrap:anywhere; }
+.v2-stale__after dt { color:var(--v2-ink); font-weight:500; }
+.v2-stale__after dd { font-weight:600; color:var(--v2-ink); }
+.v2-stale__arrow { color:var(--v2-ink); font-size:18px; }
+.v2-stale__body p.v2-stale__safe { display:flex; align-items:flex-start; gap:var(--v2-space-sm); padding:var(--v2-space-md) var(--v2-space-lg); border-radius:var(--v2-radius-m); background:var(--v2-success-wash); color:var(--v2-success); }
+.v2-stale__safe > span { color:var(--v2-ink); }
+.v2-stale__safe svg { flex:none; margin-top:2px; }
+.v2-stale__body p.v2-stale__steps-title { margin-bottom:calc(-1 * var(--v2-space-sm)); font:600 15px/1.3 var(--v2-font-ui); }
+.v2-stale__steps { display:grid; gap:var(--v2-space-md); margin:0; padding:0; list-style:none; counter-reset:v2-stale-step; font:var(--v2-type-body); color:var(--v2-ink); }
+.v2-stale__steps > li { display:grid; grid-template-columns:24px minmax(0,1fr); gap:var(--v2-space-md); align-items:baseline; counter-increment:v2-stale-step; }
+.v2-stale__steps > li::before { content:counter(v2-stale-step); display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--v2-surface-2); font:600 12px/1 var(--v2-font-ui); color:var(--v2-ink-2); align-self:start; }
+.v2-stale__steps > li:first-child::before { background:var(--v2-ink); color:var(--v2-surface); }
+.v2-stale__actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--v2-space-sm) var(--v2-space-xl); }
+.v2-stale__actions .v2-button { min-height:var(--v2-touch); text-decoration:none; }
+.v2-stale__link { display:inline-flex; align-items:center; gap:var(--v2-space-sm); min-height:var(--v2-touch); font:var(--v2-type-body); color:var(--v2-ink-2); text-decoration:none; }
+.v2-stale__link:hover { color:var(--v2-ink); text-decoration:underline; }
+.v2-stale__link:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-stale__preview { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--v2-space-lg); min-width:0; }
+.v2-stale__preview-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--v2-space-sm); }
+.v2-stale .v2-stale__preview h2, .v2-stale__kept h2, .v2-stale__why h2 { margin:0; font:400 20px/1.3 var(--v2-font-display); color:var(--v2-ink); }
+.v2-stale__preview p { margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); }
+/* WCAG 1.4.10: the preview's column keeps the panel's width (above); the table alone scrolls when its
+   amounts cannot fit side by side (French at 320 px: its amounts hold no-break spaces). */
+.v2-stale__table-scroll { min-width:0; overflow-x:auto; }
+.v2-stale__table-scroll:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-stale__table { width:100%; border-collapse:collapse; font:var(--v2-type-body); color:var(--v2-ink); }
+.v2-stale__table th, .v2-stale__table td { padding:var(--v2-space-md) 0; border-bottom:1px solid var(--v2-line); text-align:start; vertical-align:top; }
+.v2-stale__table thead th { padding-top:0; font:var(--v2-type-meta); color:var(--v2-ink); border-bottom-color:var(--v2-line-strong); }
+.v2-stale__table thead th:not(:first-child), .v2-stale__table td { text-align:end; padding-inline-start:var(--v2-space-lg); white-space:nowrap; }
+.v2-stale__table tbody th { font-weight:400; }
+.v2-stale__table tbody th > span { display:block; }
+.v2-stale__table-detail { font:var(--v2-type-meta); font-weight:400; color:var(--v2-ink-2); }
+.v2-stale__table td:nth-child(2) { color:var(--v2-ink-2); }
+.v2-stale__kept { display:grid; gap:var(--v2-space-lg); min-width:0; }
+.v2-stale__kept ul { display:grid; gap:var(--v2-space-lg); margin:0; padding:0; list-style:none; }
+.v2-stale__kept li { display:grid; grid-template-columns:20px minmax(0,1fr); gap:var(--v2-space-sm); font:var(--v2-type-body); color:var(--v2-ink-2); overflow-wrap:anywhere; }
+.v2-stale__kept li svg { margin-top:2px; color:var(--v2-ink); }
+.v2-stale__kept li strong { display:block; font-weight:600; color:var(--v2-ink); }
+.v2-stale__why { display:grid; gap:var(--v2-space-md); padding:var(--v2-space-xl); border-radius:var(--v2-radius-m); background:var(--v2-surface-2); }
+.v2-stale__why p { margin:0; font:var(--v2-type-body); color:var(--v2-ink); }
+.v2-stale__why p + p { color:var(--v2-ink-2); }
+@media (max-width:767px) {
+  .v2-stale__notice { grid-template-columns:minmax(0,1fr); padding:var(--v2-space-lg); }
+  /* On a phone the comparison stacks, « Avant », a downward arrow, then « Après ». */
+  .v2-stale__compare { grid-template-columns:minmax(0,1fr); gap:var(--v2-space-sm); padding:var(--v2-space-md); }
+  .v2-stale .v2-stale__compare .v2-stale__arrow, .v2-stale .v2-stale__compare .v2-stale__arrow:dir(rtl) { justify-self:start; transform:rotate(90deg); }
+  .v2-stale__table thead th:not(:first-child), .v2-stale__table td { padding-inline-start:var(--v2-space-sm); white-space:normal; }
+  /* An amount may wrap between its words (an Arabic currency name), so the table fits before it scrolls. */
+  .v2-stale__table .v2-num { white-space:normal; }
+  .v2-stale__why { padding:var(--v2-space-lg); }
+  /* The recovery button spans the notice, its link centred below it. */
+  .v2-stale__actions { flex-direction:column; align-items:stretch; }
+  .v2-stale__actions .v2-button { justify-content:center; }
+  .v2-stale__link { justify-content:center; }
+  .v2-approve__facts > div { grid-template-columns:minmax(0,1fr); gap:2px; }
+}

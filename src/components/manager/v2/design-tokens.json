@@ -1,0 +1,163 @@
+{
+  "source": {
+    "note": "The Manager design file's 39 v2-* variables (light values), exported read-only from the design tool. tokens.test.ts checks manager-v2.css against them."
+  },
+  "variables": {
+    "v2-canvas": {
+      "type": "color",
+      "value": "#F5F1E9"
+    },
+    "v2-surface": {
+      "type": "color",
+      "value": "#FDFBF7"
+    },
+    "v2-surface-2": {
+      "type": "color",
+      "value": "#F0EBE1"
+    },
+    "v2-surface-3": {
+      "type": "color",
+      "value": "#E8E1D4"
+    },
+    "v2-ink": {
+      "type": "color",
+      "value": "#1D1B18"
+    },
+    "v2-ink-2": {
+      "type": "color",
+      "value": "#5C554D"
+    },
+    "v2-ink-3": {
+      "type": "color",
+      "value": "#766D63"
+    },
+    "v2-on-ink": {
+      "type": "color",
+      "value": "#FBF8F2"
+    },
+    "v2-line": {
+      "type": "color",
+      "value": "#E3DCCF"
+    },
+    "v2-line-strong": {
+      "type": "color",
+      "value": "#938979"
+    },
+    "v2-gold": {
+      "type": "color",
+      "value": "#80602D"
+    },
+    "v2-gold-soft": {
+      "type": "color",
+      "value": "#C9AE7C"
+    },
+    "v2-gold-wash": {
+      "type": "color",
+      "value": "#F1E8D6"
+    },
+    "v2-success": {
+      "type": "color",
+      "value": "#2E6248"
+    },
+    "v2-success-wash": {
+      "type": "color",
+      "value": "#E4EEE6"
+    },
+    "v2-warning": {
+      "type": "color",
+      "value": "#84570F"
+    },
+    "v2-warning-wash": {
+      "type": "color",
+      "value": "#F6EBD3"
+    },
+    "v2-danger": {
+      "type": "color",
+      "value": "#9A3236"
+    },
+    "v2-danger-wash": {
+      "type": "color",
+      "value": "#F7E3E1"
+    },
+    "v2-info": {
+      "type": "color",
+      "value": "#2D5670"
+    },
+    "v2-info-wash": {
+      "type": "color",
+      "value": "#E3ECF2"
+    },
+    "v2-neutral-wash": {
+      "type": "color",
+      "value": "#ECE6DB"
+    },
+    "v2-scrim": {
+      "type": "color",
+      "value": "#1D1B1880"
+    },
+    "v2-ink-hover": {
+      "type": "color",
+      "value": "#36322D"
+    },
+    "v2-radius-s": {
+      "type": "number",
+      "value": 4
+    },
+    "v2-radius-m": {
+      "type": "number",
+      "value": 8
+    },
+    "v2-radius-l": {
+      "type": "number",
+      "value": 12
+    },
+    "v2-space-xs": {
+      "type": "number",
+      "value": 4
+    },
+    "v2-space-sm": {
+      "type": "number",
+      "value": 8
+    },
+    "v2-space-md": {
+      "type": "number",
+      "value": 12
+    },
+    "v2-space-lg": {
+      "type": "number",
+      "value": 16
+    },
+    "v2-space-xl": {
+      "type": "number",
+      "value": 24
+    },
+    "v2-space-2xl": {
+      "type": "number",
+      "value": 32
+    },
+    "v2-space-3xl": {
+      "type": "number",
+      "value": 48
+    },
+    "v2-control-h": {
+      "type": "number",
+      "value": 40
+    },
+    "v2-touch": {
+      "type": "number",
+      "value": 44
+    },
+    "v2-font-display": {
+      "type": "string",
+      "value": "Newsreader"
+    },
+    "v2-font-ui": {
+      "type": "string",
+      "value": "Onest"
+    },
+    "v2-font-ar": {
+      "type": "string",
+      "value": "Readex Pro"
+    }
+  }
+}

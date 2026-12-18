@@ -1,0 +1,48 @@
+.v2-settings__body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+.v2-settings__nav { display: flex; flex-direction: column; gap: 2px; list-style: none; padding: 0; margin: 0; }
+.v2-settings__nav a { display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 8px 12px; color: var(--v2-ink-2); text-decoration: none; border-inline-start: 2px solid transparent; border-radius: 4px; }
+.v2-settings__nav a[aria-current="page"], .v2-settings--index .v2-settings__nav li:first-child a { background: var(--v2-surface); color: var(--v2-ink); border-inline-start-color: var(--v2-gold-soft); font-weight: 600; }
+.v2-settings__nav a span { display: none; }
+.v2-settings__nav a:focus-visible, .v2-settings__back:focus-visible { outline: 3px solid var(--v2-gold); outline-offset: 2px; }
+.v2-settings__content { min-width: 0; display: grid; align-content: start; gap: 16px; }
+.v2-settings__notice { margin: 0; padding: 16px 20px; border: 1px solid var(--v2-line); border-radius: 8px; background: var(--v2-gold-wash); }
+.v2-settings__panel { border: 1px solid var(--v2-line); border-radius: 8px; background: var(--v2-surface); }
+.v2-settings__panel h2 { font-size: 1rem; margin: 0; padding: 16px 20px; border-bottom: 1px solid var(--v2-line); }
+.v2-settings__panel dl { margin: 0; padding: 0 20px; }
+/* The account forms of « Compte et sécurité ». */
+.v2-settings__form { display: grid; gap: 16px; padding: 16px 20px 20px; }
+.v2-settings__form > p { margin: 0; }
+/* The « Boutique » form spans its two panels; its actions sit under them. The rows under the name fields are the
+   section's read-only settings. */
+.v2-settings__store { display: grid; gap: 16px; }
+.v2-settings__store .v2-settings__form + dl { border-top: 1px solid var(--v2-line); }
+.v2-settings__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* « Langue et apparence », one group per choice. */
+.v2-settings__preference { display: grid; gap: 8px; justify-items: start; }
+.v2-settings__preference p { margin: 0; }
+.v2-settings__row { display: grid; grid-template-columns: minmax(10rem, 1fr) 2fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--v2-line); }
+.v2-settings__row:last-child { border-bottom: 0; }
+.v2-settings__row dd { margin: 0; overflow-wrap: anywhere; }
+.v2-settings__row small { display: block; margin-top: 4px; color: var(--v2-ink-2); }
+.v2-settings__wordmark { margin: 20px 20px 0; padding: 28px 16px; text-align: center; border: 1px solid var(--v2-line); background: var(--v2-canvas); }
+.v2-settings__wordmark span { display: block; font-family: var(--font-newsreader), Georgia, serif; font-size: 1.75rem; }
+.v2-settings__wordmark small, .v2-settings__palette small, .v2-settings__languages small { display: block; margin-top: 4px; color: var(--v2-ink-2); }
+.v2-settings__palette, .v2-settings__languages { padding: 16px 20px 20px; }
+.v2-settings__palette h3, .v2-settings__languages h3 { margin: 0 0 12px; font-size: .9rem; }
+.v2-settings__palette ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
+.v2-settings__palette li { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.v2-settings__swatch { flex: 0 0 36px; height: 36px; border: 1px solid var(--v2-line-strong); border-radius: 4px; }
+.v2-settings__languages table { width: 100%; border-collapse: collapse; text-align: start; }
+.v2-settings__languages th, .v2-settings__languages td { padding: 10px 8px; border-bottom: 1px solid var(--v2-line); vertical-align: top; overflow-wrap: anywhere; }
+.v2-settings__languages th:first-child { width: 5rem; white-space: nowrap; }
+.v2-settings__languages tbody th { font-weight: 500; }
+.v2-settings__back { display: none; }
+@media (max-width: 1023px) {
+  .v2-settings__body { display: block; }
+  .v2-settings--index .v2-settings__content, .v2-settings--detail .v2-settings__body > nav { display: none; }
+  .v2-settings--index .v2-settings__nav { gap: 12px; }
+  .v2-settings--index .v2-settings__nav a, .v2-settings--index .v2-settings__nav li:first-child a { min-height: 52px; border: 1px solid var(--v2-line); background: var(--v2-surface); font-weight: 500; }
+  .v2-settings__nav a span { display: block; }
+  .v2-settings__back { display: inline-block; width: fit-content; color: inherit; }
+}
+@media (max-width: 600px) { .v2-settings__row { grid-template-columns: 1fr; gap: 4px; } }

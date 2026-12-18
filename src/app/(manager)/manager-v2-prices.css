@@ -1,0 +1,74 @@
+/* The « Prix » page and its first-use list. */
+/* --v2-* tokens only: the dark theme comes with them. Logical properties only: the same rules mirror in Arabic. Three
+   steps side by side from 768 px; one column below, without the panel's lead and note, which the 390 px design leaves
+   out. The step marks are drawn here (a check, a ring, a dash) and hidden from screen
+   readers, which hear each step's state in words. Links are 44 px tall on coarse pointers and narrow screens. */
+
+.v2-prices-num { white-space:nowrap; font-variant-numeric:tabular-nums; }
+
+.v2-prices-link { display:inline-flex; align-items:center; align-self:flex-start; min-height:24px; border-radius:var(--v2-radius-s); color:var(--v2-gold); font:600 13px/1.3 var(--v2-font-ui); text-decoration:none; }
+.v2-prices-link:hover { text-decoration:underline; text-underline-offset:3px; }
+.v2-prices-link:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+
+/* ---- The list (also in its « Or saisi en DZD seulement » and « Rien n'est prêt » states) */
+.v2-prices-setup { display:grid; gap:var(--v2-space-xl); margin-block-end:var(--v2-space-xl); padding:var(--v2-space-xl); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); }
+.v2-prices-setup__head { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--v2-space-xl); }
+.v2-prices-setup__titles { display:grid; gap:var(--v2-space-xs); min-width:0; }
+.v2-prices .v2-prices-setup__title { margin:0; font:400 22px/1.2 var(--v2-font-display); color:var(--v2-ink); }
+.v2-prices-setup__lead { margin:0; font:var(--v2-type-body); color:var(--v2-ink-2); }
+.v2-prices-setup__status { flex:none; margin:0; padding-block-start:var(--v2-space-xs); font:500 13px/1.3 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-prices-setup__status[data-ready] { color:var(--v2-success); }
+.v2-prices-setup__note { margin:0; font:400 12px/1.4 var(--v2-font-ui); color:var(--v2-ink-2); }
+
+.v2-prices-setup__steps { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--v2-space-xl); margin:0; padding:0; list-style:none; }
+.v2-prices-step { display:grid; grid-template-columns:28px minmax(0, 1fr); gap:var(--v2-space-md); align-items:start; }
+.v2-prices-step__body { display:flex; flex-direction:column; gap:var(--v2-space-xs); min-width:0; }
+.v2-prices .v2-prices-step__title { margin:0; font:600 14px/1.4 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-prices-step__text { margin:0; font:400 13px/1.45 var(--v2-font-ui); color:var(--v2-ink-2); overflow-wrap:anywhere; }
+
+/* The marks: done, a check on the success wash; todo, an empty ring (a required step); optional, a dash. */
+.v2-prices-step__mark { position:relative; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; width:28px; height:28px; border-radius:50%; color:var(--v2-success); }
+.v2-prices-step[data-state='done'] > .v2-prices-step__mark, .v2-prices-step__mark[data-state='done'] { background:var(--v2-success-wash); }
+.v2-prices-step:is([data-state='todo'], [data-state='optional']) > .v2-prices-step__mark { border:1.5px solid var(--v2-ink-3); }
+.v2-prices-step[data-state='todo'] > .v2-prices-step__mark::after { content:''; box-sizing:border-box; width:12px; height:12px; border:1.5px solid var(--v2-ink-3); border-radius:50%; }
+.v2-prices-step[data-state='optional'] > .v2-prices-step__mark::after { content:''; width:10px; height:1.5px; border-radius:1px; background:var(--v2-ink-3); }
+
+/* ---- Everything in place (« Tout est prêt »): one discreet line */
+.v2-prices-ready { display:flex; align-items:center; gap:var(--v2-space-lg); margin-block-end:var(--v2-space-xl); padding:var(--v2-space-lg) var(--v2-space-xl); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); }
+.v2-prices-ready > .v2-prices-step__mark { flex:none; }
+.v2-prices-ready__text { display:grid; gap:2px; flex:1 1 auto; min-width:0; }
+.v2-prices .v2-prices-ready__title { margin:0; font:600 14px/1.4 var(--v2-font-ui); color:var(--v2-ink); }
+.v2-prices-ready__text p { margin:0; font:400 13px/1.45 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-prices-ready__links { display:flex; flex-wrap:wrap; gap:var(--v2-space-xs) var(--v2-space-xl); margin:0; padding:0; list-style:none; }
+
+/* ---- The checklist's reads failed: its slot says so; the rest of the page is unchanged */
+.v2-prices-unavailable { margin-block-end:var(--v2-space-xl); }
+
+/* ---- The summary and the list below it: gold links, as the design draws them */
+.v2-prices .v2-pricing-summary a, .v2-prices .v2-pricing-table td a { color:var(--v2-gold); }
+.v2-prices .v2-pricing-summary a:focus-visible, .v2-prices .v2-pricing-table td a:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-prices > .v2-list__note { margin-block-start:var(--v2-space-xl); }
+
+@media (pointer:coarse), (max-width:767px) {
+  .v2-prices-link { min-height:var(--v2-touch); }
+}
+
+/* ---- Below 768 px (in either direction) */
+@media (max-width:767px) {
+  .v2-prices-setup { gap:var(--v2-space-lg); padding:var(--v2-space-lg); }
+  .v2-prices-setup__head { flex-direction:column; gap:var(--v2-space-sm); }
+  .v2-prices-setup__status { padding-block-start:0; font-size:12px; }
+  .v2-prices-setup__lead, .v2-prices-setup__note { display:none; }
+  .v2-prices-setup__steps { grid-template-columns:minmax(0, 1fr); gap:0; }
+  .v2-prices-step { padding-block:var(--v2-space-md); }
+  .v2-prices-step + .v2-prices-step { border-block-start:1px solid var(--v2-line); }
+  .v2-prices-ready { flex-wrap:wrap; padding:var(--v2-space-lg); }
+  .v2-prices-ready__links { flex-basis:100%; }
+}
+
+@media (forced-colors:active) {
+  .v2-prices-setup, .v2-prices-ready { border:1px solid CanvasText; }
+  .v2-prices-step__mark { border:1px solid CanvasText; }
+  .v2-prices-step[data-state='todo'] > .v2-prices-step__mark::after { border-color:CanvasText; }
+  .v2-prices-step[data-state='optional'] > .v2-prices-step__mark::after { background:CanvasText; }
+}

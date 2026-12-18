@@ -1,0 +1,393 @@
+{
+ "description": "pg_get_functiondef sha256 of each function as first reviewed (owner null: a helper owned by the database owner). The verifier requires 87 to be unchanged, 6 rewritten (pinned again in expected-contract.json) and 4 retired.",
+ "pins": {
+  "public.djs_auth_change_password(integer,text,text,text,text,text,text)": {
+   "owner": "djs_runtime_auth",
+   "sha256": "12dabe660c0b8159b17f8616b69f17474ee62bc278f5d01cfbde976db7f55948"
+  },
+  "public.djs_auth_end_other_sessions(integer,text)": {
+   "owner": "djs_runtime_auth",
+   "sha256": "c3f6753a597575c8fc0a882072c85640e89126129c9f9de00de580566410592c"
+  },
+  "public.djs_auth_release_attempt(integer,text)": {
+   "owner": "djs_runtime_auth",
+   "sha256": "6d59fac4212bef32905857f8bdeac43f870cdc083ba6341997beb61d3f20bfad"
+  },
+  "public.djs_auth_reserve_by_email(text)": {
+   "owner": "djs_runtime_auth",
+   "sha256": "56fc4aecd97a485c89b1b473926872c2db11c445df72a35661c858a35095b81b"
+  },
+  "public.djs_auth_reserve_for_session(integer,text)": {
+   "owner": "djs_runtime_auth",
+   "sha256": "c050c08335ef950b77bfd5da944929c1b0e3f28d13ae5fdfd81efdba0f1f98a5"
+  },
+  "public.djs_auth_sign_out(integer,text)": {
+   "owner": "djs_runtime_auth",
+   "sha256": "7b1d68b9303f2ffc791ff5fad3ec7f0a7ff2ff03bb84e810f0f252f32d4fd2bd"
+  },
+  "public.djs_auth_start_session(integer,text,text,text,text,uuid)": {
+   "owner": "djs_runtime_auth",
+   "sha256": "9a157fffda5bf28a3361d875763e8005c6e54de183e91fe2bdbc420ae5661765"
+  },
+  "public.djs_collection_delete(integer,text,integer)": {
+   "owner": "djs_runtime_collections",
+   "sha256": "15e6a29f354b542552f911608b7ab420f376d80433aaaabb65021bcd612222bf"
+  },
+  "public.djs_create_bilingual_draft(text,uuid,text,text,text,text,text)": {
+   "owner": "djs_draft_creator",
+   "sha256": "01525308c4fcfb5c4e39c28e08ddae1e482b4c29e80341f858c1c990c7ee89a2"
+  },
+  "public.djs_editor_authorize(integer,text)": {
+   "owner": null,
+   "sha256": "047d305cca216102c399d946692b982f6c00367f24ea246ae5c0ba4dc67a4f82"
+  },
+  "public.djs_editor_begin(integer,text,uuid,text,integer,text,text)": {
+   "owner": null,
+   "sha256": "e23381c5778ddca5f03efcc116c86a69d162ae66313b442e6dc631e1683323ed"
+  },
+  "public.djs_editor_begun(uuid)": {
+   "owner": null,
+   "sha256": "6fae5d8c48c76d364cd48433585e6f99396449897e42455adb20608545c6243d"
+  },
+  "public.djs_editor_ca_checks(integer,text,integer,integer,integer,integer,text,integer,integer,text)": {
+   "owner": null,
+   "sha256": "6689b45ad589eddf92304c709047ec0fc67e96d5143a07764061d630d4f5103f"
+  },
+  "public.djs_editor_ca_version(integer,integer,text,text,timestamp with time zone,numeric,integer)": {
+   "owner": null,
+   "sha256": "a83455087c33643725ebb60aee52b7b8adde2dfb13deee24f0636bed6073e603"
+  },
+  "public.djs_editor_complete(integer,uuid,text,integer,text,text,timestamp with time zone,boolean)": {
+   "owner": null,
+   "sha256": "be27299ac542d3203220209faf1e249ef5974b412cefba250788bd49f5b584eb"
+  },
+  "public.djs_editor_dm_base(integer)": {
+   "owner": null,
+   "sha256": "22d84e8b2f91cb397997d0d83cc5f4705ccb5d53f1ee24bce31ec19aaa1e7374"
+  },
+  "public.djs_editor_dm_length(text)": {
+   "owner": null,
+   "sha256": "2cc48c91057336c54444fb8a0a1f9e008bbd48f5bea55172e165114ec49bc091"
+  },
+  "public.djs_editor_dm_member(uuid,integer)": {
+   "owner": null,
+   "sha256": "100a13c5bc30bad6b1d1b7531228edf2c1bc5e8b8d4e58f2ee0da0539eb33a1e"
+  },
+  "public.djs_editor_dm_members(uuid,integer[])": {
+   "owner": null,
+   "sha256": "d33fab5eb7eef4f6d30fc09b667ac0c64ba320c34b244fa45a37d71672333f3c"
+  },
+  "public.djs_editor_dm_move_request(integer,integer[],text[])": {
+   "owner": null,
+   "sha256": "4af96b9e9724632d736739059a99ed9bd8e0a732417eebeabfb7a465290909eb"
+  },
+  "public.djs_editor_dm_newest(integer)": {
+   "owner": null,
+   "sha256": "60b24531cad3bc80d7cf5fb3c01fff695d6a2e6c025485ee84c05a1c9bc6c0d2"
+  },
+  "public.djs_editor_dm_object_id()": {
+   "owner": null,
+   "sha256": "049eb2a8b87677d493909da819dccbba6688e6d0a6a5cce70e06dc14d182f226"
+  },
+  "public.djs_editor_dm_positive(numeric)": {
+   "owner": null,
+   "sha256": "995036dfb1cc09206009be6af28afd29d080a70479dc7ffdee33cbb9ba613ae0"
+  },
+  "public.djs_editor_dm_referenced(integer,integer)": {
+   "owner": null,
+   "sha256": "ece1bb93652dd5647f76413ebe4812c5a1593372836e27ef16e2a5bb16f76450"
+  },
+  "public.djs_editor_dm_rule(text,text,text,numeric,text,numeric,numeric,numeric,text,text,text)": {
+   "owner": null,
+   "sha256": "e6c1e520be70536d0a304b1bd94983e013e36019f3d25a5bb207c50627084330"
+  },
+  "public.djs_editor_dm_save(boolean,integer,text,uuid,integer,text,text,text,text,text,text,integer,integer,numeric,text,numeric,text,text,text,text,integer[],text[],text[],integer[],text[])": {
+   "owner": null,
+   "sha256": "101e3e2dcf5be57927d7da6e6151ab319af2a5425c4e02bef8467072a6eaa231"
+  },
+  "public.djs_editor_dm_scene(integer,timestamp with time zone)": {
+   "owner": null,
+   "sha256": "36402e7cc4906c876dace95315f0e197afb019f1a9e2e6a76ddc80cca238b0df"
+  },
+  "public.djs_editor_dm_tick(timestamp with time zone)": {
+   "owner": null,
+   "sha256": "7ca20310013557960815934a7bfa999330048e17a76a132a6c98cc3cf77a7ebd"
+  },
+  "public.djs_editor_dm_trim(text)": {
+   "owner": null,
+   "sha256": "f4e2c31ccea371ede2c89d7781b7bd41918dc7621045d4e4eb51ccbfaf5aef53"
+  },
+  "public.djs_editor_dm_unlock_media(integer)": {
+   "owner": null,
+   "sha256": "64bf94888be6f8aee9af4d0fd44b75f0a61c65801ef0345339914a3358a3ab28"
+  },
+  "public.djs_editor_dm_unlock_product(integer)": {
+   "owner": null,
+   "sha256": "1ffc649d11762ad65d9ca24cc50177c44f2669c44ebf8511f30a468471b3fd0e"
+  },
+  "public.djs_editor_dm_v4(uuid)": {
+   "owner": null,
+   "sha256": "f023b70c52c7603655eb747a474808c7520ccbfc186d24e512ebcafa00c5670f"
+  },
+  "public.djs_editor_dm_version(integer,integer,text,integer,text,timestamp with time zone,boolean,text,integer,numeric,text,numeric,text,text,integer[],text[],text[],boolean,text,text,text,text)": {
+   "owner": null,
+   "sha256": "19370f57ecdf7ca095876caffcb278c4d48082a0cda24f1f33ab918feee883e1"
+  },
+  "public.djs_editor_fingerprint(text,integer,text,jsonb)": {
+   "owner": null,
+   "sha256": "e9a4e4ea6a148cbeb1429168d46d1f0d9fd0c375ffe0ca9cbd8d06e89807a7b7"
+  },
+  "public.djs_editor_lifecycle_active_price(text,numeric,numeric,text,numeric,integer)": {
+   "owner": null,
+   "sha256": "95083c01a93ece275484a4b7338ef2d4813abae388f39e060c0576c318fd9ad1"
+  },
+  "public.djs_editor_lifecycle_amount(numeric)": {
+   "owner": null,
+   "sha256": "9dff9bd7856c01b95862fae3f6754d427318b5ca3e312aa384faa81fd17fa7d7"
+  },
+  "public.djs_editor_lifecycle_binding(integer,integer,integer,integer,jsonb,integer)": {
+   "owner": null,
+   "sha256": "e999a632b6ac4e43bcd92e1707f8ba2298bb8895dbdb42fbcc09b20709b9f3bb"
+  },
+  "public.djs_editor_lifecycle_calculated_rows(integer)": {
+   "owner": null,
+   "sha256": "cbc9766c190f88fcc90f85de811af84a9da280c44a99ff9455a437178de31e3a"
+  },
+  "public.djs_editor_lifecycle_calculated(integer,integer,numeric)": {
+   "owner": null,
+   "sha256": "13837f93171701de59ca4c1a1cbe26b4bfe51d0b1531b6d1265171632442808f"
+  },
+  "public.djs_editor_lifecycle_currency_rules(text,text,numeric,numeric,text,text)": {
+   "owner": null,
+   "sha256": "fe26d9e3961d65f6bd1ef22700b2fa3f828941d2501ceb58b2a6be3f01864441"
+  },
+  "public.djs_editor_lifecycle_database_refusal(text,text)": {
+   "owner": null,
+   "sha256": "6f50ca845d8a1099f31fb485f72b8cc28e5113ba73aca583a44ea708b38b944a"
+  },
+  "public.djs_editor_lifecycle_draft_texts(integer,text)": {
+   "owner": null,
+   "sha256": "faf6cb3d29d6f89678c1eb078105ecca32328aa2dd64995bfd7a167806a83a78"
+  },
+  "public.djs_editor_lifecycle_floor(integer)": {
+   "owner": null,
+   "sha256": "0090f9620c2d78fe9e9b840f584004a8cf34198c28d19a9033f39df1359778f0"
+  },
+  "public.djs_editor_lifecycle_latest(integer)": {
+   "owner": null,
+   "sha256": "6d5dc885b6d0a5ad7c6cabe5176ae2a71abbdeed05fa7cfdbce71cc6c2f091ea"
+  },
+  "public.djs_editor_lifecycle_length(text)": {
+   "owner": null,
+   "sha256": "c63f32328f8c9e5d1817ff86fd6396bdd5d83974787a0e749b831d46a0f334e2"
+  },
+  "public.djs_editor_lifecycle_object_id()": {
+   "owner": null,
+   "sha256": "b613e19226ad6c159fa53a752a81db93f52b578cd40fe15261e712bdc0e3c9d2"
+  },
+  "public.djs_editor_lifecycle_photos(integer,integer)": {
+   "owner": null,
+   "sha256": "71af2a6981228c08d172d2a07e581f52240ba668282786fc979a9fc956f3b8eb"
+  },
+  "public.djs_editor_lifecycle_price_rules(text,numeric,text,numeric)": {
+   "owner": null,
+   "sha256": "6a597412c3ab6d4a7f32aa95054c032f31d96937722588a978fd18eb6911567d"
+  },
+  "public.djs_editor_lifecycle_product_facts(integer)": {
+   "owner": null,
+   "sha256": "c320251ffc9b8b9d61faf0401d7caa90bfef96e7b6dc69630ad30f69159d6261"
+  },
+  "public.djs_editor_lifecycle_publication_rules(integer,text,integer,integer,text,numeric,numeric,text,numeric,integer,text,text,integer[],text[],text[],integer)": {
+   "owner": null,
+   "sha256": "4dc82fba6a23e208717f2123b52c6a3ff71979dcf527d5603d41d76d6b927bbe"
+  },
+  "public.djs_editor_lifecycle_publication(integer,text,integer,integer)": {
+   "owner": null,
+   "sha256": "36b08a7e301ec9b0a4a59600cd5bede2a71ba8c49105927ee73dd48004550f33"
+  },
+  "public.djs_editor_lifecycle_referenced(integer,integer)": {
+   "owner": null,
+   "sha256": "f361c8ce3516114d57234473282511fdaa17d4f84ec0e46183184351175939bd"
+  },
+  "public.djs_editor_lifecycle_restore_photos(integer,integer,integer,text,integer[],text[])": {
+   "owner": null,
+   "sha256": "0be11906fa977883844e61f8dbff3bdba4e345843e065f929dc9ee749a595b3d"
+  },
+  "public.djs_editor_lifecycle_restore(integer,integer,integer,integer[],text[])": {
+   "owner": null,
+   "sha256": "305181b268928b31e0b5ffd4dc44c198f96440e9b99f44f67a22771e224ea82c"
+  },
+  "public.djs_editor_lifecycle_row(integer,integer)": {
+   "owner": null,
+   "sha256": "9f1cca2fecdc734a8ea06c4e6ce09e42cd022686f836dd617686715fbc606fbe"
+  },
+  "public.djs_editor_lifecycle_scene_sync(integer,timestamp with time zone)": {
+   "owner": null,
+   "sha256": "22e94891ac480761ac4e9cac7d7d8c6ef73388b506ba91dbdabaec82ed40348f"
+  },
+  "public.djs_editor_lifecycle_tick(timestamp with time zone)": {
+   "owner": null,
+   "sha256": "9066a887b06666cad36be1cb5118b88be2ecc46e3ee1cf24afec7810a1b13ec7"
+  },
+  "public.djs_editor_lifecycle_trim(text)": {
+   "owner": null,
+   "sha256": "ecdc24071241f5002696c63c0922e3b384aefd555a4fd8db0c84cac4b36c32f8"
+  },
+  "public.djs_editor_lifecycle_validation(integer,integer,text,text,text,text,numeric,numeric)": {
+   "owner": null,
+   "sha256": "b408e92ceb145f08b3d5ab16f3937cebd216daf3551a2a21676c1936cf216244"
+  },
+  "public.djs_editor_prepare()": {
+   "owner": null,
+   "sha256": "f6a8dcf7299579363c933fc5e03e440c229e6907d53cb35e8d040a170e025f69"
+  },
+  "public.djs_editor_refuse(text,text)": {
+   "owner": null,
+   "sha256": "4ebaa6e409356b4de66afda7c1c8876f98f9b0b8f83f93ab330528882426fc29"
+  },
+  "public.djs_editor_revision(integer)": {
+   "owner": null,
+   "sha256": "e761b1c891e8e130e0d6a21c2232b9c2f2871b361b2b043738e3e7f9231e11c3"
+  },
+  "public.djs_editor_serialized()": {
+   "owner": null,
+   "sha256": "3f9cbd9fae7f997f6e9a2dcd6405a2bd4d2e4f4016f5e70bc2b888608c74a9c8"
+  },
+  "public.djs_get_creation_receipt(text,uuid)": {
+   "owner": "djs_draft_creator",
+   "sha256": "a71cc3af4897d9cfa2b25601be1d8ec599e05e4e13d283e2b2c1b377f8b3da53"
+  },
+  "public.djs_grant_applied(bigint,text,text,uuid,integer,text,text)": {
+   "owner": null,
+   "sha256": "6d99ee6c652642f7fcad0494c6fcb1efd5e04aa5507ab33ddcb556437ce81833"
+  },
+  "public.djs_grant_consume(text,bigint,text,uuid)": {
+   "owner": "djs_grant_verifier",
+   "sha256": "4ac12bdaafb1bb280bf508b60858140364077de647b393371a4c63e84483571b"
+  },
+  "public.djs_grant_fingerprint(text,integer,text,jsonb)": {
+   "owner": null,
+   "sha256": "9f10d793e213c29b7092a7197c71bef566eeab1c6ceb640160df3382ca41075a"
+  },
+  "public.djs_grant_held(bigint,text)": {
+   "owner": null,
+   "sha256": "ea868507f7d9b0983b3795ff8c322d48b5a36b3285e131b1e15673351e5381c4"
+  },
+  "public.djs_grant_issue(integer,text,bigint,bigint,text,uuid,integer,text,bytea,jsonb)": {
+   "owner": "djs_grant_issuer",
+   "sha256": "1ea976ba74ee9dc339441b2741c85ff8ee7befcb17206b3b2b4a654155e261c2"
+  },
+  "public.djs_grant_kind(text)": {
+   "owner": null,
+   "sha256": "a210ea7da5a218df0bda2efd040de2c9ac453ba8085708eaca72476b927b0edb"
+  },
+  "public.djs_grant_lock_authority(integer,text,bigint)": {
+   "owner": null,
+   "sha256": "00ef2826d4a05f17ff80ab3a3a7ae45bc1a146b67ee26fb1407469576b10c9ae"
+  },
+  "public.djs_grant_moved(bigint,text)": {
+   "owner": null,
+   "sha256": "ec69ff9d164e57a45d1acf234b946707b565ef7c66545ef3b7da97e07a3b06f2"
+  },
+  "public.djs_grant_reads(bigint,text,uuid,integer,text,text[])": {
+   "owner": null,
+   "sha256": "a4401bed5ca7d2fa75e6df7a3e98d761d26d8d53754df00bae18c6d8d1d8e41b"
+  },
+  "public.djs_grant_refuse(text,text)": {
+   "owner": null,
+   "sha256": "bb81ed3a783cd7830396752ffa0302958480c2f2c12abe1689449ef49f579a0e"
+  },
+  "public.djs_media_create(integer,text,text,text,integer,integer,integer,text,text)": {
+   "owner": "djs_runtime_media",
+   "sha256": "085a959804085a1ae7829f436e0175b8c815f35dc27be4b7fec70a0468526238"
+  },
+  "public.djs_product_activate_calculated_price(integer,text,uuid,integer,text,integer,integer,integer,text,integer,integer,text,text,text,numeric,numeric,numeric,text,text,text,text)": {
+   "owner": "djs_product_editor",
+   "sha256": "b533e6c506739fec78adcb468eab2509f28e1d8bf6a4902e228186885fb0e4aa"
+  },
+  "public.djs_product_activation_state(integer,text,uuid,integer,text,integer,integer,integer,text,integer,integer,text)": {
+   "owner": "djs_product_editor",
+   "sha256": "7f086a2b924ef2ad8a8b19532a41697bc999ffcab6be739ed92509818141fffc"
+  },
+  "public.djs_product_calculated_state(integer,text,uuid,integer,text,integer)": {
+   "owner": "djs_product_editor",
+   "sha256": "29b8f06b4d8e2dbfc83f3349944899429afa5f7686c9b528362c139f5f40370c"
+  },
+  "public.djs_product_delete_draft(integer,text,uuid,integer,text)": {
+   "owner": "djs_product_editor",
+   "sha256": "8866a611274588c6bb12f5dc6a24017a8b237ffaae038b14d612baf567c3c4c6"
+  },
+  "public.djs_product_draft_photo_files(integer,text,uuid,integer,text,text,text,text,text,text,integer,integer,numeric,text,numeric,text,text,text,text,integer[],text[],text[])": {
+   "owner": "djs_product_editor",
+   "sha256": "a2636a13c13826192972d9bde385354d7f74681493ccf91e1b0584195dc8cfa6"
+  },
+  "public.djs_product_hide(integer,text,uuid,integer,text)": {
+   "owner": "djs_product_editor",
+   "sha256": "b9fd513426e73ba276386e5d6b22b1390b73a377a050160cf815ff5a0a685a38"
+  },
+  "public.djs_product_move_receipts(integer,text,uuid,integer,integer[],text[])": {
+   "owner": "djs_product_editor",
+   "sha256": "e02e11a064e7c25bf9dd19e76bb28089ab14256dcd760974fc8de925abc68bf3"
+  },
+  "public.djs_product_move_to_collection(integer,text,uuid,integer,integer[],text[])": {
+   "owner": "djs_product_editor",
+   "sha256": "ffeaff447bc85db04e4c06d9d83d4e64c64467f6d019943ca55353220f9a4ca8"
+  },
+  "public.djs_product_operation_receipt(integer,text,uuid)": {
+   "owner": "djs_product_editor",
+   "sha256": "486be966e3f0635434288a8c1a38c07e388ed6de328bcf8617fdb881d923ab6c"
+  },
+  "public.djs_product_publish(integer,text,uuid,integer,text,integer)": {
+   "owner": "djs_product_editor",
+   "sha256": "0ab5108bc56cfbf95ce5f58b466295fd11b9ab51e0865bab8463c3e150a75a1a"
+  },
+  "public.djs_product_restore_photo_files(integer,text,uuid,integer,text,integer,integer)": {
+   "owner": "djs_product_editor",
+   "sha256": "cc24829240674f0c22148e42922dd88cfad99b2429a4115cd01f22bef02498cc"
+  },
+  "public.djs_product_restore_version(integer,text,uuid,integer,text,integer,integer,integer,integer[],text[])": {
+   "owner": "djs_product_editor",
+   "sha256": "e5e5574780874367ba012b6f5bf722b659805a2bb06a8531b89333e7187ddc7d"
+  },
+  "public.djs_product_save_draft(integer,text,uuid,integer,text,text,text,text,text,text,integer,integer,numeric,text,numeric,text,text,text,text,integer[],text[],text[],integer[],text[])": {
+   "owner": "djs_product_editor",
+   "sha256": "f961884743d41ffd7049d72ab3ca631e1df284c486dcd828e842a8a8a0b27f29"
+  },
+  "public.djs_r29_pricing_hold(integer,boolean,integer,integer,integer)": {
+   "owner": "djs_runtime_pricing",
+   "sha256": "a2c02beee2560b179e9678dfc32eb4811391bde67368a09880bd2f9225e99231"
+  },
+  "public.djs_r29_profile_create(integer,text,uuid,text,text)": {
+   "owner": "djs_runtime_pricing",
+   "sha256": "02d3ce8c596093407bec1f62d5acdec2ceed0f7a4ee76683e75e5dfe62c8f3e0"
+  },
+  "public.djs_r29_profile_deactivate(integer,text,uuid,integer)": {
+   "owner": "djs_runtime_pricing",
+   "sha256": "cd8fec179626749b29cd22a56ea574f05058d348392142bebda4b3a297f86723"
+  },
+  "public.djs_r29_rate_set(integer,text,uuid,integer,text,text,text,integer,integer)": {
+   "owner": "djs_runtime_pricing",
+   "sha256": "43496dc1a94dfae5015ffaf75652843c49d1aadb3248688968eec31b5c2810c2"
+  },
+  "public.djs_r29_store_rules_set(integer,text,uuid,jsonb,integer,integer)": {
+   "owner": "djs_runtime_pricing",
+   "sha256": "1df8696902d8d5aaf7ea5c30105ed04d849298cf6575e8b748fcaacb0cb232b4"
+  },
+  "public.djs_runtime_authority_hold(integer,text,bigint)": {
+   "owner": "djs_runtime_collections",
+   "sha256": "acc4406260cab90ec50931c8b021baa6c69b6d038f65db9f9fe58144f7362b25"
+  },
+  "public.djs_runtime_pricing_hold(integer,boolean,boolean)": {
+   "owner": "djs_runtime_collections",
+   "sha256": "1b1a3949a09e649cab6f9babb4df4cac155c33f4a6afa19ebeafd6e5e71deec1"
+  },
+  "public.djs_store_currency_set(integer,text,text)": {
+   "owner": "djs_runtime_currency",
+   "sha256": "3fcabbfe4963cd390e7784983368df092f3de4fd2b95e3c2de4d151c06375521"
+  },
+  "public.djs_store_settings_set(integer,text,integer,text,text,text,text,text)": {
+   "owner": "djs_runtime_currency",
+   "sha256": "2a6e352710aa31d96b21030447a87aae0b305797fe1ac7bef5ee3d30374f933a"
+  }
+ }
+}

@@ -1,0 +1,199 @@
+/* Product list, designed at 1440, 1024, 768, 390 and 320 px, with its states.
+   Manager-only, loaded by the Manager layout after manager-v2.css. The shell's
+   main region supplies the page margins. Widths between those sizes follow the
+   size below them; the 1280 px step repeats the shell's. */
+
+.v2-list { display:flex; flex-direction:column; color:var(--v2-ink); font:var(--v2-type-body); }
+
+/* Page head: Newsreader 36 title, count, primary action. */
+.v2-list__head { display:flex; align-items:flex-end; justify-content:space-between; gap:var(--v2-space-xl); padding-bottom:var(--v2-space-xl); }
+.v2-list__titles { display:flex; flex-direction:column; gap:6px; min-width:0; }
+/* .v2-list raises specificity over the shell main's older `.manager-main h1` rule. */
+.v2-list .v2-list__title { margin:0; font:var(--v2-type-page); letter-spacing:var(--v2-tracking-tight); color:var(--v2-ink); }
+.v2-list__count { margin:0; font:400 14px/1.3 var(--v2-font-ui); color:var(--v2-ink-2); }
+/* 44 px tall at every width: the primary action stays a touch target (the 1440 px design draws 40). */
+.v2-list__add, .v2-list__empty-add { flex:none; min-height:var(--v2-touch); }
+
+/* Toolbar: search, three selects with their prefix, Appliquer, Effacer. */
+.v2-list__toolbar { display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--v2-space-md); padding-bottom:var(--v2-space-lg); }
+.v2-list__search { flex:1 1 260px; min-width:0; }
+.v2-list__filters { display:flex; align-items:flex-end; gap:var(--v2-space-md); }
+.v2-list__filters .v2-field:nth-child(1) { width:190px; }
+.v2-list__filters .v2-field:nth-child(2) { width:160px; }
+.v2-list__filters .v2-field:nth-child(3) { width:210px; }
+.v2-list__filter-toggle { display:none; }
+.v2-list__filter-icon-narrow { display:none; }
+
+/* Table: v2-surface, v2-line rules, radius 8, 40 px head, 72 px rows. */
+/* The price column is the 1440 px design's 120 px, wider when the page's longest price needs it. One `ch` per
+   character over-counts the narrow group, decimal and currency separators, so the price is never cut. */
+.v2-table__price-col { width:max(120px, calc(var(--v2-price-chars, 0) * 1ch + 2 * var(--v2-space-md))); }
+/* No overflow clipping: the row menu opens over the table edge. The corners are drawn on the cells. */
+.v2-list__table-wrap { border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); }
+.v2-table { width:100%; border-collapse:separate; border-spacing:0; table-layout:fixed; }
+.v2-table thead th:first-child { border-start-start-radius:calc(var(--v2-radius-m) - 1px); }
+.v2-table thead th:last-child { border-start-end-radius:calc(var(--v2-radius-m) - 1px); }
+.v2-table th { height:40px; padding:0 var(--v2-space-md); background:var(--v2-surface-2); color:var(--v2-ink-2); font:600 12px/1.25 var(--v2-font-ui); text-align:start; white-space:nowrap; }
+/* A long unbroken value (a collection name) wraps inside its cell instead of running over the next columns. */
+.v2-table td { height:72px; padding:var(--v2-space-sm) var(--v2-space-md); border-top:1px solid var(--v2-line); vertical-align:middle; font:400 14px/1.3 var(--v2-font-ui); color:var(--v2-ink); overflow-wrap:anywhere; }
+.v2-table th.v2-table__col-collection, .v2-table th.v2-table__col-status, .v2-table th.v2-table__col-modified { width:150px; }
+.v2-table th.v2-table__col-actions { width:64px; }
+/* A longer status needs a wider column, on the pages that show one; the pending one takes two lines. */
+.v2-table--status-incomplete th.v2-table__col-status { width:166px; }
+.v2-table--status-pending th.v2-table__col-status { width:194px; }
+.v2-table__price { text-align:end; font-weight:500; font-variant-numeric:tabular-nums; }
+.v2-list__amount { white-space:nowrap; }
+.v2-table th.v2-table__price { font-weight:600; text-align:end; }
+.v2-table__sort { display:inline-flex; align-items:center; gap:var(--v2-space-xs); }
+.v2-table__sort-icon--up { transform:rotate(180deg); }
+.v2-table__actions { text-align:center; }
+.v2-table__actions .v2-menu { display:inline-flex; }
+/* Takes focus when the hide fails, so the keyboard and the message stay together in the dialog. */
+.v2-list__hide-result { text-align:start; }
+.v2-list__hide-result:focus { outline:none; }
+/* The row menu: a borderless 36 px trigger (the quiet icon button); 44 px on touch from manager-v2.css. */
+.v2-table__actions .v2-icon-button { width:36px; min-height:36px; border-color:transparent; background:transparent; color:var(--v2-ink-2); }
+.v2-table__modified { font-variant-numeric:tabular-nums; }
+.v2-table__date { display:block; font-size:13px; }
+.v2-table__time { display:block; margin-top:2px; color:var(--v2-ink-2); font-size:12px; }
+.v2-list__missing-price { color:var(--v2-warning); }
+
+.v2-product { display:flex; align-items:center; gap:var(--v2-space-md); min-width:0; }
+.v2-product__thumb { flex:none; width:48px; height:48px; border:1px solid var(--v2-line); border-radius:6px; object-fit:cover; background:var(--v2-surface-2); }
+.v2-product__thumb--empty { display:inline-flex; align-items:center; justify-content:center; color:var(--v2-ink-3); }
+.v2-product__text { display:flex; flex-direction:column; gap:2px; min-width:0; }
+/* Names and references wrap, as the 1024 px design draws them, and are never cut. The row grows if it must. */
+.v2-product__name { color:var(--v2-ink); font:600 14px/1.3 var(--v2-font-ui); overflow-wrap:anywhere; }
+.v2-product__ref { color:var(--v2-ink-2); font:400 12px/1.3 var(--v2-font-ui); overflow-wrap:anywhere; }
+
+/* Cards, below 1024 only. */
+.v2-cards { display:none; flex-direction:column; gap:var(--v2-space-sm); margin:0; padding:0; list-style:none; }
+.v2-card { display:flex; align-items:center; gap:var(--v2-space-md); padding:var(--v2-space-md); border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); color:inherit; text-decoration:none; }
+.v2-card:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+.v2-card:hover { background:var(--v2-surface-2); }
+.v2-card__thumb { flex:none; width:64px; height:64px; border-radius:6px; object-fit:cover; background:var(--v2-surface-2); }
+.v2-card__thumb--empty { display:inline-flex; align-items:center; justify-content:center; color:var(--v2-ink-3); }
+.v2-card__body { display:flex; flex:1; flex-direction:column; gap:var(--v2-space-xs); min-width:0; }
+/* The card's name and meta (which holds the reference from 768 px) wrap too. */
+.v2-card__name { font:600 15px/1.25 var(--v2-font-ui); overflow-wrap:anywhere; }
+.v2-card__meta { color:var(--v2-ink-2); font:400 12px/1.3 var(--v2-font-ui); overflow-wrap:anywhere; }
+/* A long price pushes the badge to the next line instead of past the card. */
+.v2-card__row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--v2-space-sm); }
+.v2-card__price { font:500 14px/1.3 var(--v2-font-ui); font-variant-numeric:tabular-nums; }
+.v2-card__chevron { flex:none; color:var(--v2-ink-2); }
+
+/* Footer: pagination and the demo note. */
+.v2-list__footer { display:flex; flex-direction:column; gap:var(--v2-space-sm); padding-top:var(--v2-space-xs); }
+.v2-list .v2-pagination { padding:var(--v2-space-md) 0; }
+.v2-list__note { display:flex; align-items:center; gap:var(--v2-space-sm); margin:0; color:var(--v2-ink-2); font:400 12px/1.3 var(--v2-font-ui); }
+
+/* States. */
+.v2-list__state { display:flex; justify-content:center; margin-bottom:var(--v2-space-lg); }
+/* The no-results heading repeats the search (up to 100 characters); an unbroken term wraps instead of widening the page. */
+.v2-list__state .v2-empty { min-width:0; }
+.v2-list__state .v2-empty__title, .v2-list__state .v2-empty__text { overflow-wrap:anywhere; }
+.v2-list__error { margin-bottom:var(--v2-space-xl); border-radius:var(--v2-radius-m); }
+.v2-list__error:focus { outline:none; }
+.v2-list__error:focus-visible { outline:var(--v2-focus-ring); outline-offset:var(--v2-focus-offset); }
+
+/* Below 1400 px (the 1024 px layout): the inline toolbar needs about 1056 px of content width, so the search takes its
+   own row and the filters share the next one, instead of wrapping at their 1440 widths. */
+@media (max-width:1399px) {
+  .v2-list__search { flex-basis:100%; }
+  .v2-list__filters { flex:1 1 100%; min-width:0; }
+  /* Each select keeps room for its prefix and value. */
+  .v2-list__filters .v2-field:nth-child(-n+3) { width:auto; min-width:0; }
+  .v2-list__filters .v2-field:nth-child(1) { flex:1 1 170px; }
+  .v2-list__filters .v2-field:nth-child(2) { flex:1 1 140px; }
+  .v2-list__filters .v2-field:nth-child(3) { flex:1 1 180px; }
+  .v2-list__filters > .v2-button { flex:none; }
+}
+
+/* 1024–1279: no "Modifié" column. */
+@media (max-width:1279px) {
+  .v2-table__col-modified, .v2-table__modified { display:none; }
+  .v2-table th.v2-table__col-collection { width:170px; }
+}
+
+/* 768–1023: cards with collection · Réf. · date; search and "Filtres · N". */
+@media (max-width:1023px) {
+  .v2-list__head { padding-bottom:var(--v2-space-lg); }
+  .v2-list .v2-list__title { font-size:32px; }
+  .v2-list__count { font-size:13px; }
+  .v2-list__toolbar { flex-wrap:wrap; gap:var(--v2-space-md); }
+  .v2-list__search { flex:1 1 0; }
+  .v2-list__filter-toggle { display:inline-flex; }
+  .v2-list__filters { display:none; flex-basis:100%; flex-wrap:wrap; }
+  .v2-list__filters[data-open] { display:flex; }
+  .v2-list__filters .v2-field:nth-child(-n+3) { flex:1 1 180px; }
+  .v2-list__table-wrap { display:none; }
+  .v2-cards { display:flex; }
+  .v2-list__toolbar .v2-field__box, .v2-list__toolbar .v2-button { min-height:var(--v2-touch); }
+}
+
+/* < 768: collection only; icon-only filter and add buttons. */
+@media (max-width:767px) {
+  .v2-list .v2-list__title { font-size:30px; }
+  .v2-list__toolbar { gap:var(--v2-space-sm); }
+  .v2-list__add { width:var(--v2-touch); min-height:var(--v2-touch); padding:0; }
+  .v2-list__add-label, .v2-list__filter-label { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .v2-list__filter-toggle { width:var(--v2-touch); padding:0; }
+  .v2-list__filter-icon-wide { display:none; }
+  .v2-list__filter-icon-narrow { display:inline; }
+  .v2-card__meta-extra { display:none; }
+  .v2-list__filters .v2-field:nth-child(-n+3) { flex-basis:100%; }
+  .v2-list__filters > .v2-button { flex:1 1 0; }
+  .v2-list__pagination-count { display:none; }
+  /* "6 bijoux" alone on phones. */
+  .v2-list__count-detail { display:none; }
+  /* A single page shows its summary only. */
+  .v2-list .v2-pagination__buttons:not(:has(a[href])) { display:none; }
+}
+
+/* < 360: 52 px thumbnail, price above the badge. */
+@media (max-width:359px) {
+  .v2-list .v2-list__title { font-size:26px; }
+  .v2-card { padding:10px; }
+  .v2-card__thumb { width:52px; height:52px; }
+  .v2-card__row { flex-direction:column; align-items:flex-start; gap:6px; }
+}
+
+/* Route loading (loading.tsx): the loading text with V2 type, still without
+   the shell, because it also streams for the login page and before the owner check. */
+.manager-body:has(.v2-route-loading) { background:var(--v2-canvas); }
+.v2-route-loading { display:flex; align-items:center; justify-content:center; min-height:100svh; padding:var(--v2-space-xl); color:var(--v2-ink-2); font:var(--v2-type-body); }
+.v2-route-loading p { margin:0; }
+
+/* Touch screens at table widths keep the 44 px target. */
+@media (pointer:coarse) {
+  .v2-table__actions .v2-icon-button { width:var(--v2-touch); min-height:var(--v2-touch); }
+}
+
+.v2-pricing-scroll { overflow-x: auto; }
+.v2-pricing-table th:first-child { width:25%; }
+.v2-pricing-table th:nth-child(2) { width:20%; }
+.v2-pricing-cards { display:none; list-style:none; margin:0; padding:0; }
+@media (max-width: 1023px) {
+  .v2-pricing-scroll { display:none; }
+  .v2-pricing-cards { display:flex; flex-direction:column; gap:8px; }
+  .v2-pricing-card { gap:12px; padding:12px; }
+  .v2-pricing-card__thumb { flex:none; width:48px; height:48px; border-radius:4px; object-fit:cover; background:var(--v2-surface-2); }
+  .v2-pricing-card__thumb--empty { display:inline-flex; align-items:center; justify-content:center; color:var(--v2-ink-3); }
+  .v2-pricing-card .v2-card__body { gap:3px; }
+  .v2-pricing-card .v2-badge { align-self:flex-start; }
+}
+
+/* Summaries wrap to the available width without clipping. */
+.v2-pricing-summary { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+.v2-pricing-summary section { display:flex; flex-direction:column; gap:6px; padding:16px; border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); }
+.v2-pricing-summary h2 { margin:0; font:600 13px/1.3 var(--v2-font-ui); }
+.v2-pricing-summary strong { font:600 20px/1.2 var(--v2-font-ui); }
+.v2-pricing-summary span, .v2-pricing-summary a { font:400 12px/1.3 var(--v2-font-ui); color:var(--v2-ink-2); }
+.v2-pricing-method--unavailable { opacity:.65; cursor:not-allowed; }
+@media (max-width:767px) { .v2-pricing-summary { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.v2-history { display:flex; flex-direction:column; gap:16px; max-width:900px; }
+.v2-history__list { display:flex; flex-direction:column; gap:8px; list-style:none; padding:0; margin:0; }
+.v2-history__item { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px; border:1px solid var(--v2-line); border-radius:var(--v2-radius-m); background:var(--v2-surface); }
+.v2-history__item p { margin:4px 0; overflow-wrap:anywhere; }
+@media (max-width:600px) { .v2-history__item { align-items:flex-start; flex-direction:column; } }

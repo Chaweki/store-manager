@@ -1,0 +1,596 @@
+{
+  "generator": "database/v3/build.ts (scripts/build-v3-profile.ts)",
+  "files": [
+    {
+      "position": 0,
+      "file": "00-roles.sql",
+      "source": "database/v3/src/roles.sql",
+      "sha256": "c8c38c486c3c32c9b4970475654bde59626ef6d97cf39646ee50ed6eb59993b0"
+    },
+    {
+      "position": 1,
+      "file": "01-session-authority.sql",
+      "source": "database/v3/src/000-session-authority.sql and database/v205-native-writes/000-grant-authority.sql",
+      "sha256": "606c5bc882d6f12113ed24fabfd5d944b648f87632a48a7072f790cf0435fd1d"
+    },
+    {
+      "position": 2,
+      "file": "02-001-product-editor.sql",
+      "source": "database/v205-native-writes/001-product-editor.sql (functions verbatim; wrapper rewritten W1–W9)",
+      "sha256": "0cc6d760a017732b373699573d83a4015564c656b26e60119eb5f241690c454d"
+    },
+    {
+      "position": 3,
+      "file": "03-001-create-draft.sql",
+      "source": "database/v205-create-draft/001-create-draft.sql (functions verbatim; wrapper rewritten W1–W9)",
+      "sha256": "d5bf06949ed1cd364a66e270cb63a1a951ad128b720a1fd3d805ec6eb0ad05cf"
+    },
+    {
+      "position": 4,
+      "file": "04-002-creation-receipts.sql",
+      "source": "database/v205-create-draft/002-creation-receipts.sql (functions verbatim; wrapper rewritten W1–W9)",
+      "sha256": "ee0ad35d1db1e826c354ab6f230d77b4ee8cfa5950c1670475e7944a3b5dd040"
+    },
+    {
+      "position": 5,
+      "file": "05-010-lifecycle.sql",
+      "source": "database/v205-native-writes/010-lifecycle.sql (functions verbatim; wrapper rewritten W1–W9)",
+      "sha256": "87e2acdbe1a8dde7747f689a2f8b45a43dd311ecd6a28d45c49f908b7ffe6b13"
+    },
+    {
+      "position": 6,
+      "file": "06-020-draft-move.sql",
+      "source": "database/v205-native-writes/020-draft-move.sql (functions verbatim; wrapper rewritten W1–W9)",
+      "sha256": "b14bf4450a4ae3def1cb2840eaf535a27647701cf687915a9836f13f3f95112d"
+    },
+    {
+      "position": 7,
+      "file": "07-030-runtime-auth.sql",
+      "source": "database/v205-native-writes/030-runtime-auth.sql (functions verbatim; wrapper rewritten W1–W9)",
+      "sha256": "01a356d8553ed65edb8487b350fe663334df56c498649fc1fc85135c683b67b9"
+    },
+    {
+      "position": 8,
+      "file": "08-040-collection-delete.sql",
+      "source": "database/v205-native-writes/040-collection-delete.sql (functions verbatim; wrapper rewritten W1–W9)",
+      "sha256": "be83a7ffbcb7faac903245b28c3efdf40f809d1fb6beab06ecb9b04877fcc176"
+    },
+    {
+      "position": 9,
+      "file": "09-050-media-create.sql",
+      "source": "database/v205-native-writes/050-media-create.sql (functions verbatim; wrapper rewritten W1–W9)",
+      "sha256": "7a4f69e734e1273898d7de6a6a396303714ffb97cd3ee3f87dfe051dda2ecb94"
+    },
+    {
+      "position": 10,
+      "file": "10-060-store-currency.sql",
+      "source": "database/v205-native-writes/060-store-currency.sql (functions verbatim; wrapper rewritten W1–W9)",
+      "sha256": "f171064e50b6bf60b48edd17f16438bfb228d48d512f6b379bfe6fb683c8525d"
+    },
+    {
+      "position": 11,
+      "file": "11-070-calculated-activation.sql",
+      "source": "database/v205-native-writes/070-calculated-activation.sql (functions verbatim; wrapper rewritten W1–W9)",
+      "sha256": "5f2aa96736ffbd019677d062cfa5c99bf7d511327b016eddfde12104c5d56ecd"
+    },
+    {
+      "position": 12,
+      "file": "12-095-owner-account.sql",
+      "source": "database/v205-native-writes/095-owner-account.sql (functions verbatim; wrapper rewritten W1–W9)",
+      "sha256": "8aed0d2adc0c78000bdb117f28ebba6b439a1fc4fdb284584a03ab729e95779e"
+    },
+    {
+      "position": 13,
+      "file": "13-096-store-settings.sql",
+      "source": "database/v205-native-writes/096-store-settings.sql (functions verbatim; wrapper rewritten W1–W9)",
+      "sha256": "840f1f951e568fa983f581e3ca414d141852a9fa581589cbcbf49caf06abb974"
+    },
+    {
+      "position": 14,
+      "file": "14-storefront-confidentiality.sql",
+      "source": "database/v3/src/storefront-confidentiality.sql",
+      "sha256": "848937ea32c125bf9762fbb0ea3873a17fd0a905327115c63894c95daef3b86a"
+    },
+    {
+      "position": 15,
+      "file": "15-search-path-hardening.sql",
+      "source": "database/v3/src/search-path-hardening.sql",
+      "sha256": "58e29c23436dc5b94919417333e407545dc5df15e7b2d6783893f2760818216c"
+    },
+    {
+      "position": 16,
+      "file": "16-draft-nonces.sql",
+      "source": "database/v3/src/draft-nonces.sql",
+      "sha256": "45501c6197aa09514ee19b7b70a4b213afde5d48cc8f65de4d08693b394be459"
+    },
+    {
+      "position": 17,
+      "file": "17-media-storage-gate.sql",
+      "source": "database/v3/src/media-storage-gate.sql",
+      "sha256": "fd2f438fa3526a5f9e63a33b1f9f959d174a993b0424c7f3d02881fb995f3d36"
+    },
+    {
+      "position": 18,
+      "file": "18-media-delete-gate.sql",
+      "source": "database/v3/src/media-delete-gate.sql",
+      "sha256": "2b4a8b3e666eb3565680a7e0e4b0c2f76cca7ba9dce118e6028fe6645acb4580"
+    },
+    {
+      "position": 19,
+      "file": "19-r29-multi-currency.sql",
+      "source": "database/v3/src/r29-multi-currency.sql and database/v205-native-writes/080-r29-multi-currency.sql",
+      "sha256": "7a57522762a12fe591265cf5aef6b33105160d277f465ea26da1f65376fdd17a"
+    },
+    {
+      "position": 20,
+      "file": "20-homepage.sql",
+      "source": "database/v3/src/homepage.sql",
+      "sha256": "0ad9f4f36233a411e1ba459b18edab124ddf767f507323ab71f2b0053481c5a8"
+    },
+    {
+      "position": 21,
+      "file": "21-public-collections.sql",
+      "source": "database/v3/src/public-collections.sql",
+      "sha256": "049799b99896f39b2ee7e23ddc502119b9547e158ca9611ea624966adec4d239"
+    }
+  ],
+  "verbatim": [
+    {
+      "name": "public.djs_grant_refuse",
+      "from": "000-grant-authority.sql"
+    },
+    {
+      "name": "public.djs_grant_kind",
+      "from": "000-grant-authority.sql"
+    },
+    {
+      "name": "public.djs_grant_fingerprint",
+      "from": "000-grant-authority.sql"
+    },
+    {
+      "name": "public.djs_editor_refuse",
+      "from": "database/v205-native-writes/001-product-editor.sql"
+    },
+    {
+      "name": "public.djs_editor_prepare",
+      "from": "database/v205-native-writes/001-product-editor.sql"
+    },
+    {
+      "name": "public.djs_editor_authorize",
+      "from": "database/v205-native-writes/001-product-editor.sql"
+    },
+    {
+      "name": "public.djs_editor_fingerprint",
+      "from": "database/v205-native-writes/001-product-editor.sql"
+    },
+    {
+      "name": "public.djs_editor_revision",
+      "from": "database/v205-native-writes/001-product-editor.sql"
+    },
+    {
+      "name": "public.djs_editor_serialized",
+      "from": "database/v205-native-writes/001-product-editor.sql"
+    },
+    {
+      "name": "public.djs_editor_begun",
+      "from": "database/v205-native-writes/001-product-editor.sql"
+    },
+    {
+      "name": "public.djs_editor_begin",
+      "from": "database/v205-native-writes/001-product-editor.sql"
+    },
+    {
+      "name": "public.djs_editor_complete",
+      "from": "database/v205-native-writes/001-product-editor.sql"
+    },
+    {
+      "name": "public.djs_product_operation_receipt",
+      "from": "database/v205-native-writes/001-product-editor.sql"
+    },
+    {
+      "name": "public.djs_create_bilingual_draft",
+      "from": "database/v205-create-draft/001-create-draft.sql"
+    },
+    {
+      "name": "public.djs_create_bilingual_draft",
+      "from": "database/v205-create-draft/002-creation-receipts.sql"
+    },
+    {
+      "name": "public.djs_get_creation_receipt",
+      "from": "database/v205-create-draft/002-creation-receipts.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_trim",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_length",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_amount",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_tick",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_object_id",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_floor",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_latest",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_row",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_photos",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_referenced",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_draft_texts",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_calculated_rows",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_product_facts",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_binding",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_calculated",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_currency_rules",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_price_rules",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_active_price",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_publication_rules",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_validation",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_restore_photos",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_database_refusal",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_scene_sync",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_publication",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_lifecycle_restore",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_product_calculated_state",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_product_publish",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_product_hide",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_product_delete_draft",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_product_restore_photo_files",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_product_restore_version",
+      "from": "database/v205-native-writes/010-lifecycle.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_trim",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_length",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_positive",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_rule",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_tick",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_object_id",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_v4",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_member",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_members",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_move_request",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_base",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_newest",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_unlock_product",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_unlock_media",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_referenced",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_scene",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_version",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_editor_dm_save",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_product_draft_photo_files",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_product_save_draft",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_product_move_to_collection",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_product_move_receipts",
+      "from": "database/v205-native-writes/020-draft-move.sql"
+    },
+    {
+      "name": "public.djs_auth_reserve_by_email",
+      "from": "database/v205-native-writes/030-runtime-auth.sql"
+    },
+    {
+      "name": "public.djs_auth_reserve_for_session",
+      "from": "database/v205-native-writes/030-runtime-auth.sql"
+    },
+    {
+      "name": "public.djs_auth_start_session",
+      "from": "database/v205-native-writes/030-runtime-auth.sql"
+    },
+    {
+      "name": "public.djs_auth_release_attempt",
+      "from": "database/v205-native-writes/030-runtime-auth.sql"
+    },
+    {
+      "name": "public.djs_auth_sign_out",
+      "from": "database/v205-native-writes/030-runtime-auth.sql"
+    },
+    {
+      "name": "public.djs_collection_delete",
+      "from": "database/v205-native-writes/040-collection-delete.sql"
+    },
+    {
+      "name": "public.djs_runtime_pricing_hold",
+      "from": "database/v205-native-writes/040-collection-delete.sql"
+    },
+    {
+      "name": "public.djs_media_create",
+      "from": "database/v205-native-writes/050-media-create.sql"
+    },
+    {
+      "name": "public.djs_store_currency_set",
+      "from": "database/v205-native-writes/060-store-currency.sql"
+    },
+    {
+      "name": "public.djs_editor_ca_checks",
+      "from": "database/v205-native-writes/070-calculated-activation.sql"
+    },
+    {
+      "name": "public.djs_editor_ca_version",
+      "from": "database/v205-native-writes/070-calculated-activation.sql"
+    },
+    {
+      "name": "public.djs_product_activation_state",
+      "from": "database/v205-native-writes/070-calculated-activation.sql"
+    },
+    {
+      "name": "public.djs_product_activate_calculated_price",
+      "from": "database/v205-native-writes/070-calculated-activation.sql"
+    },
+    {
+      "name": "public.djs_auth_change_password",
+      "from": "database/v205-native-writes/095-owner-account.sql"
+    },
+    {
+      "name": "public.djs_auth_end_other_sessions",
+      "from": "database/v205-native-writes/095-owner-account.sql"
+    },
+    {
+      "name": "public.djs_store_settings_set",
+      "from": "database/v205-native-writes/096-store-settings.sql"
+    },
+    {
+      "name": "public.djs_grant_kind",
+      "from": "080-r29-multi-currency.sql"
+    },
+    {
+      "name": "public.djs_r29_pricing_hold",
+      "from": "080-r29-multi-currency.sql"
+    },
+    {
+      "name": "public.djs_r29_profile_create",
+      "from": "080-r29-multi-currency.sql"
+    },
+    {
+      "name": "public.djs_r29_profile_deactivate",
+      "from": "080-r29-multi-currency.sql"
+    },
+    {
+      "name": "public.djs_r29_rate_set",
+      "from": "080-r29-multi-currency.sql"
+    },
+    {
+      "name": "public.djs_r29_store_rules_set",
+      "from": "080-r29-multi-currency.sql"
+    },
+    {
+      "name": "public.djs_product_activate_calculated_price",
+      "from": "080-r29-multi-currency.sql"
+    }
+  ],
+  "replaced": [
+    {
+      "name": "public.djs_grant_held",
+      "from": "000-grant-authority.sql",
+      "how": "V2 text with public.djs_v205_grants → public.djs_v3_holds only"
+    },
+    {
+      "name": "public.djs_grant_applied",
+      "from": "000-grant-authority.sql",
+      "how": "V2 text with public.djs_v205_grants → public.djs_v3_holds only"
+    },
+    {
+      "name": "public.djs_grant_reads",
+      "from": "000-grant-authority.sql",
+      "how": "V2 text with public.djs_v205_grants → public.djs_v3_holds only"
+    },
+    {
+      "name": "public.djs_grant_moved",
+      "from": "000-grant-authority.sql",
+      "how": "V2 text with public.djs_v205_grants → public.djs_v3_holds only"
+    },
+    {
+      "name": "public.djs_runtime_authority_hold",
+      "from": "database/v205-native-writes/040-collection-delete.sql",
+      "how": "replaced by the V3 version in 01-session-authority.sql"
+    }
+  ],
+  "skipped": [
+    {
+      "name": "public.djs_grant_lock_authority",
+      "from": "000-grant-authority.sql",
+      "why": "issuer, consumption, fence or verifier: not part of V3"
+    },
+    {
+      "name": "public.djs_grant_issue",
+      "from": "000-grant-authority.sql",
+      "why": "issuer, consumption, fence or verifier: not part of V3"
+    },
+    {
+      "name": "public.djs_grant_consume",
+      "from": "000-grant-authority.sql",
+      "why": "issuer, consumption, fence or verifier: not part of V3"
+    },
+    {
+      "name": "public.djs_grant_fence_close",
+      "from": "000-grant-authority.sql",
+      "why": "issuer, consumption, fence or verifier: not part of V3"
+    },
+    {
+      "name": "public.djs_grant_restore_seal",
+      "from": "000-grant-authority.sql",
+      "why": "issuer, consumption, fence or verifier: not part of V3"
+    },
+    {
+      "name": "public.djs_grant_fence_reopen",
+      "from": "000-grant-authority.sql",
+      "why": "issuer, consumption, fence or verifier: not part of V3"
+    },
+    {
+      "name": "public.djs_grant_verify",
+      "from": "000-grant-authority.sql",
+      "why": "issuer, consumption, fence or verifier: not part of V3"
+    },
+    {
+      "name": "public.djs_editor_verify",
+      "from": "database/v205-native-writes/001-product-editor.sql",
+      "why": "V2 verifier"
+    },
+    {
+      "name": "public.djs_runtime_verify",
+      "from": "database/v205-native-writes/030-runtime-auth.sql",
+      "why": "V2 verifier"
+    },
+    {
+      "name": "public.djs_runtime_verify",
+      "from": "database/v205-native-writes/095-owner-account.sql",
+      "why": "V2 verifier"
+    },
+    {
+      "name": "public.djs_runtime_verify",
+      "from": "database/v205-native-writes/096-store-settings.sql",
+      "why": "V2 verifier"
+    },
+    {
+      "name": "public.djs_grant_issue",
+      "from": "080-r29-multi-currency.sql",
+      "why": "issuer: not part of V3"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+// The Arabic of the prices texts, keyed by the French message. Provisional, shown « non relu » until a qualified
+// Arabic reviewer has checked it. null: no Arabic yet.
+
+export const PRICES_AR: Readonly<Record<string, string | null>> = {
+  // ---- « Prix » · the first-use list (prices/FirstUseList.tsx)
+  "Préparer les prix calculés": "التحضير للأسعار المحسوبة",
+  "Trois réglages, une seule fois. Ensuite, chaque bijou se calcule en quelques clics.": "ثلاثة إعدادات، مرة واحدة. بعدها تُحسب كل قطعة ببضع نقرات.",
+  "{0} sur {1} requis pour commencer": "{0} من {1} مطلوب للبدء",
+  "{0} sur {1} requis · l’arrondi est facultatif": "{0} من {1} مطلوب · التقريب اختياري",
+  "Prêt · l’arrondi est facultatif": "جاهز · التقريب اختياري",
+  "Cette liste se met à jour seule à partir de vos cours, taux et arrondi. Rien de nouveau n’est enregistré.": "تتحدّث هذه القائمة تلقائيًا انطلاقًا من أسعار الذهب وأسعار الصرف والتقريب. لا يُحفظ أي شيء جديد.",
+  "Fait": "تم",
+  "Pas nécessaire": "غير ضروري",
+  "Facultatif": "اختياري",
+  "1 · Un cours de l’or": "1 · سعر ذهب",
+  "Le prix d’un gramme d’or, pour chaque titre que vous vendez, dans la monnaie où vous le recevez.": "سعر غرام الذهب، لكل عيار تبيعه، بالعملة التي تتلقاه بها.",
+  "Or {0} carats : {1}.": "ذهب عيار {0}: {1}.",
+  "{0} par gramme ({1})": "{0} لكل غرام ({1})",
+  "{0} et {1}": "{0} و{1}",
+  "2 · Une source de taux et son taux": "2 · مصدر سعر صرف وسعره",
+  "Seulement si un cours est dans une autre monnaie que le {0}.": "فقط إذا كان سعر ذهب بعملة غير {0}.",
+  "Pas nécessaire : tous vos cours sont en {0}, la monnaie de vente.": "غير ضروري: كل أسعار الذهب لديك بـ {0}، عملة البيع.",
+  "Votre cours est en {0} et la boutique vend en {1} : ajoutez une source, puis le taux « {2} ». Inutile si l’or est saisi en {3}.": "سعر الذهب لديك بـ {0} والمتجر يبيع بـ {1}: أضف مصدرًا، ثم سعر الصرف « {2} ». لا حاجة إليه إذا أُدخل الذهب بـ {3}.",
+  "Source {0} : {1}.": "المصدر {0}: {1}.",
+  "Voir les taux de change": "عرض أسعار الصرف",
+  "3 · Arrondi des prix · facultatif": "3 · تقريب الأسعار · اختياري",
+  "Aucun palier : les prix gardent leurs centimes.": "لا خطوة تقريب: تحتفظ الأسعار بسنتيماتها.",
+  "Aucun palier : les prix gardent leurs centimes (par exemple {0}). Vous pouvez arrondir au multiple de votre choix.": "لا خطوة تقريب: تحتفظ الأسعار بسنتيماتها (مثل {0}). يمكنك التقريب إلى المضاعف الذي تختاره.",
+  "Choisir un arrondi": "اختيار التقريب",
+  "Voir l’arrondi": "عرض التقريب",
+  "Prêt pour les prix calculés": "جاهز للأسعار المحسوبة",
+  "Cours de l’or, source de taux et arrondi sont en place.": "سعر الذهب ومصدر سعر الصرف والتقريب جاهزة.",
+  "Liste de préparation indisponible": "قائمة التحضير غير متاحة",
+  "Impossible de vérifier les cours de l’or, les taux de change et l’arrondi. Rien n’a été modifié.": "تعذّر التحقق من أسعار الذهب وأسعار الصرف والتقريب. لم يُعدَّل أي شيء.",
+}

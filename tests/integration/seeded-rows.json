@@ -1,0 +1,198 @@
+{
+  "tables": {
+    "jewelry_collections": [
+      {
+        "_status": "published",
+        "id": 1,
+        "stable_id": "signature"
+      },
+      {
+        "_status": "published",
+        "id": 2,
+        "stable_id": "mariage"
+      }
+    ],
+    "jewelry_collections_locales": [
+      {
+        "_locale": "fr",
+        "_parent_id": 1,
+        "id": 2,
+        "name": "Collection Signature"
+      },
+      {
+        "_locale": "ar",
+        "_parent_id": 1,
+        "id": 3,
+        "name": "مجموعة التوقيع"
+      },
+      {
+        "_locale": "fr",
+        "_parent_id": 2,
+        "id": 5,
+        "name": "Mariage"
+      },
+      {
+        "_locale": "ar",
+        "_parent_id": 2,
+        "id": 6,
+        "name": "الزفاف"
+      }
+    ],
+    "_jewelry_collections_v": [
+      {
+        "id": 1,
+        "latest": false,
+        "parent_id": 1,
+        "published_locale": null,
+        "snapshot": null,
+        "version__status": "published",
+        "version_stable_id": "signature"
+      },
+      {
+        "id": 2,
+        "latest": true,
+        "parent_id": 1,
+        "published_locale": null,
+        "snapshot": null,
+        "version__status": "published",
+        "version_stable_id": "signature"
+      },
+      {
+        "id": 3,
+        "latest": false,
+        "parent_id": 2,
+        "published_locale": null,
+        "snapshot": null,
+        "version__status": "published",
+        "version_stable_id": "mariage"
+      },
+      {
+        "id": 4,
+        "latest": true,
+        "parent_id": 2,
+        "published_locale": null,
+        "snapshot": null,
+        "version__status": "published",
+        "version_stable_id": "mariage"
+      }
+    ],
+    "_jewelry_collections_v_locales": [
+      {
+        "_locale": "fr",
+        "_parent_id": 1,
+        "id": 1,
+        "version_name": "Collection Signature"
+      },
+      {
+        "_locale": "fr",
+        "_parent_id": 2,
+        "id": 2,
+        "version_name": "Collection Signature"
+      },
+      {
+        "_locale": "ar",
+        "_parent_id": 2,
+        "id": 3,
+        "version_name": "مجموعة التوقيع"
+      },
+      {
+        "_locale": "fr",
+        "_parent_id": 3,
+        "id": 4,
+        "version_name": "Mariage"
+      },
+      {
+        "_locale": "fr",
+        "_parent_id": 4,
+        "id": 5,
+        "version_name": "Mariage"
+      },
+      {
+        "_locale": "ar",
+        "_parent_id": 4,
+        "id": 6,
+        "version_name": "الزفاف"
+      }
+    ],
+    "jewelry_scenes": [
+      {
+        "id": 1,
+        "scene_key": "new-arrivals",
+        "stable_id": "scene-new-arrivals"
+      },
+      {
+        "id": 2,
+        "scene_key": "rings",
+        "stable_id": "scene-rings"
+      },
+      {
+        "id": 3,
+        "scene_key": "necklaces",
+        "stable_id": "scene-necklaces"
+      },
+      {
+        "id": 4,
+        "scene_key": "bracelets",
+        "stable_id": "scene-bracelets"
+      }
+    ],
+    "jewelry_scenes_rels": []
+  },
+  "excluded": {
+    "jewelry_collections": [
+      "created_at",
+      "updated_at"
+    ],
+    "jewelry_collections_locales": [],
+    "_jewelry_collections_v": [
+      "created_at",
+      "updated_at",
+      "version_created_at",
+      "version_updated_at"
+    ],
+    "_jewelry_collections_v_locales": [],
+    "jewelry_scenes": [
+      "created_at",
+      "updated_at"
+    ],
+    "jewelry_scenes_rels": []
+  },
+  "sequences": {
+    "jewelry_collections": "2",
+    "jewelry_collections_locales": "6",
+    "_jewelry_collections_v": "4",
+    "_jewelry_collections_v_locales": "6",
+    "jewelry_scenes": "4",
+    "jewelry_scenes_rels": null
+  },
+  "others": {
+    "_jewelry_products_v": "0",
+    "_jewelry_products_v_locales": "0",
+    "_jewelry_products_v_version_images": "0",
+    "calculated_price_activations": "0",
+    "calculated_price_approvals": "0",
+    "calculated_price_basis_acknowledgements": "0",
+    "calculated_price_drafts": "0",
+    "calculated_price_overlap_reviews": "0",
+    "djs_product_operation_receipts": "0",
+    "djs_product_revisions": "0",
+    "djs_revision_epoch": "1",
+    "exchange_rate_profiles": "0",
+    "exchange_rates": "0",
+    "gold_quotes": "0",
+    "jewelry_media": "0",
+    "jewelry_products": "0",
+    "jewelry_products_images": "0",
+    "jewelry_products_locales": "0",
+    "payload_kv": "0",
+    "payload_locked_documents": "0",
+    "payload_locked_documents_rels": "0",
+    "payload_preferences": "0",
+    "payload_preferences_rels": "0",
+    "store_currency": "1",
+    "store_pricing_rule_revisions": "0",
+    "store_settings": "1",
+    "users": "0",
+    "users_sessions": "0"
+  }
+}

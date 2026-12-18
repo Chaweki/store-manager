@@ -97,6 +97,7 @@ import { V3Refusal } from '../database/v3/credentials'
 import { inspectTarget, installV3Local, localTarget, readRuntimeCredentials } from '../database/v3/local'
 import { formatV3Report, verifyV3Database } from '../database/v3/verify'
 import { createFirstOwner } from './bootstrap-owner'
+import { exportDiagnostics, groupMembers, processState, sanitizeDiagnostics, type DiagnosticsContext, type DiagnosticsSource } from './e2e-diagnostics'
 import { seedCatalog } from './seed-catalog'
 import { NEXT_BIN, operatingSystemEnvironment, v3ManagerEnvironment, waitForV3Manager } from './v3-manager-process'
 import { STOREFRONT_CONNECTIONS_SQL, STOREFRONT_ENV_FILES, npmCli, storefrontCommand, v3StorefrontEnvironment, waitForV3Storefront } from './v3-storefront-process'
@@ -376,13 +377,8 @@ function buildStorefront(storefrontPassword: string, media: string): void {
 }
 
 /** `npm start` of the storefront (scripts/start.mjs: its preflight, then `next start`), on the lane's storefront port. */
-function startStorefront(storefrontPassword: string, media: string, logName: string, extra: Readonly<Record<string, string>> = {}, command = storefrontCommand(npmCli()!, 'start', options.storefrontPort)): ChildProcess {
-  mkdirSync(logDirectory, { recursive: true })
-  const out = openSync(path.join(logDirectory, logName), 'w')
-  const child = spawn(process.execPath, command, { cwd: root, env: storefrontEnvironment(storefrontPassword, media, extra), stdio: ['ignore', out, out], windowsHide: true })
-  closeSync(out)
-  child.once('error', () => undefined)
-  return child
+function startStorefront(storefrontPassword: string, media: string, logName: string, extra: Readonly<Record<string, string>> = {}, command = storefrontCommand(npmCli()!, 'start', options.storefrontPort)): Promise<ChildProcess> {
+  return startServer(command, storefrontEnvironment(storefrontPassword, media, extra), logName, options.storefrontPort, 'the storefront')
 }
 
 /** The logins holding a session on the lane's V3 database (the verification superuser's own connection excluded). */
@@ -402,7 +398,7 @@ async function storefrontConnections(): Promise<number> {
 
 /** Step 6, storefront: with the database paused, the real `npm start` must refuse before Next starts, and never listen. */
 async function storefrontStartupProbe(storefrontPassword: string, media: string): Promise<void> {
-  const child = startStorefront(storefrontPassword, media, 'storefront-startup-probe.log')
+  const child = await startStorefront(storefrontPassword, media, 'storefront-startup-probe.log')
   try {
     const exited = once(child, 'exit').then(([code, signal]) => ({ code: code as number | null, signal: signal as NodeJS.Signals | null }))
     const outcome = await Promise.race([exited, delay(120_000).then(() => null)])
@@ -411,7 +407,7 @@ async function storefrontStartupProbe(storefrontPassword: string, media: string)
     if (outcome.code === 0 || !output.includes('Runtime preflight failed; Next was not started') || await portOccupied(options.storefrontPort)) throw new Error('the storefront did not refuse to start while its database was paused')
     proof.push(`storefront startup refusal: database paused → npm start exited ${outcome.code ?? outcome.signal} with « Runtime preflight failed; Next was not started »; never listened`)
     log('storefront startup refusal probe: refused before Next started')
-  } finally { await stopProcess(child) }
+  } finally { await stopServer(child, options.storefrontPort, 'the storefront start-up probe') }
 }
 
 /**
@@ -431,7 +427,7 @@ async function liveStartupProbes(storefrontPassword: string, media: string): Pro
   ]
   for (const refusal of refusals) {
     const logName = `storefront-live-probe-${refusal.name}.log`
-    const child = startStorefront(storefrontPassword, media, logName, refusal.env)
+    const child = await startStorefront(storefrontPassword, media, logName, refusal.env)
     try {
       const exited = once(child, 'exit').then(([code, signal]) => ({ code: code as number | null, signal: signal as NodeJS.Signals | null }))
       const outcome = await Promise.race([exited, delay(120_000).then(() => null)])
@@ -440,10 +436,10 @@ async function liveStartupProbes(storefrontPassword: string, media: string): Pro
         throw new Error(`live mode did not refuse to start (${refusal.name}); see ${path.relative(root, logDirectory)}`)
       }
       proof.push(`live start-up refusal (${refusal.name}): npm start exited ${outcome.code ?? outcome.signal} with « ${refusal.message} » and « Runtime preflight failed; Next was not started »; never listened`)
-    } finally { await stopProcess(child) }
+    } finally { await stopServer(child, options.storefrontPort, `the live start-up probe (${refusal.name})`) }
   }
   // Without scripts/start.mjs: Next's own start runs src/instrumentation.ts, which refuses the fictional store.
-  const child = startStorefront(storefrontPassword, media, 'storefront-live-probe-next-start.log', LIVE_ENVIRONMENT, [NEXT_BIN, 'start', '-H', '127.0.0.1', '-p', String(options.storefrontPort)])
+  const child = await startStorefront(storefrontPassword, media, 'storefront-live-probe-next-start.log', LIVE_ENVIRONMENT, [NEXT_BIN, 'start', '-H', '127.0.0.1', '-p', String(options.storefrontPort)])
   try {
     let answers: number[] = []
     for (let waited = 0; waited < 120_000 && !answers.length; waited += 500) {
@@ -455,8 +451,7 @@ async function liveStartupProbes(storefrontPassword: string, media: string): Pro
     }
     if (answers.length !== 4 || answers.some((status) => status !== 500)) throw new Error(`next start in live mode with the fictional store answered ${answers.join(', ') || 'nothing'}`)
     proof.push(`live start-up refusal (next start, no start-up script): /fr, /ar, /robots.txt and /sitemap.xml answered ${answers.join(', ')}`)
-  } finally { await stopProcess(child) }
-  for (let tries = 0; tries < 40 && await portOccupied(options.storefrontPort); tries++) await delay(250)
+  } finally { await stopServer(child, options.storefrontPort, 'the live start-up probe (next start)') }
   log('live start-up refusal probes: every one refused')
 }
 
@@ -486,15 +481,10 @@ function managerEnvironment(managerPassword: string, media: string): NodeJS.Proc
 /** How the Manager is served: `npm start` of the production build (scripts/start.mjs, then `next start`), or `next dev`. */
 const managerServer = () => options.managerProduction ? 'npm start' : 'next dev'
 
-function startManager(env: NodeJS.ProcessEnv, logName: string): ChildProcess {
-  mkdirSync(logDirectory, { recursive: true })
-  const out = openSync(path.join(logDirectory, logName), 'w')
+function startManager(env: NodeJS.ProcessEnv, logName: string): Promise<ChildProcess> {
   // scripts/start.mjs passes its own arguments to `next start` after its default `-p 3421`; the last -p wins.
   const command = options.managerProduction ? [npmCli()!, 'start', '--', '-p', String(options.port)] : [NEXT_BIN, 'dev', '--webpack', '-H', '127.0.0.1', '-p', String(options.port)]
-  const child = spawn(process.execPath, command, { cwd: root, env, stdio: ['ignore', out, out], windowsHide: true })
-  closeSync(out)
-  child.once('error', () => undefined)
-  return child
+  return startServer(command, env, logName, options.port, 'the Manager')
 }
 
 /** --lane-manager-production: the package's own `npm run build` as the Manager identity (into .next-manager). */
@@ -518,6 +508,88 @@ async function stopProcess(child: ChildProcess | null): Promise<void> {
   await Promise.race([gone, delay(5_000)])
 }
 
+/**
+ * The servers' process groups (POSIX). `npm start` runs sh, which runs scripts/start.mjs, which runs `next start`, and
+ * `next dev` starts workers. A signal to npm alone ends npm and sh, but never reaches scripts/start.mjs or Next, which
+ * keep listening. On Linux, the paused-database probe's Manager kept answering 500 on the lane's port after it was
+ * "stopped". The next probe's readiness wait then took that answer for its own Manager's refusal, and stopped its own
+ * Manager before it had logged anything. Each server therefore starts in a process group of its own (detached), and
+ * stopping it signals the whole group. Windows ends the process tree with taskkill /T.
+ */
+const serverGroups = new Set<number>()
+
+/** Starts a server, refusing while its port still accepts connections: another server would answer its probes. */
+async function startServer(command: string[], env: NodeJS.ProcessEnv, logName: string, port: number, what: string): Promise<ChildProcess> {
+  if (await portOccupied(port)) throw new Error(`127.0.0.1:${port} already accepts connections before ${what} starts; refusing, so that no other server answers its probes\n${laneState().join('\n')}`)
+  mkdirSync(logDirectory, { recursive: true })
+  const out = openSync(path.join(logDirectory, logName), 'w')
+  const child = spawn(process.execPath, command, { cwd: root, env, stdio: ['ignore', out, out], windowsHide: true, detached: process.platform !== 'win32' })
+  closeSync(out)
+  child.once('error', () => undefined)
+  if (process.platform !== 'win32' && child.pid !== undefined) serverGroups.add(child.pid)
+  return child
+}
+
+/** Whether a process group still has a live member (on Linux, a zombie, ended but not yet reaped, does not count). */
+function groupAlive(pgid: number): boolean {
+  try { process.kill(-pgid, 0) } catch (error) { if ((error as NodeJS.ErrnoException).code === 'ESRCH') return false }
+  const members = groupMembers(pgid)
+  return members === null || members.length > 0
+}
+
+function signalGroup(pgid: number, signal: NodeJS.Signals): void {
+  try { process.kill(-pgid, signal) } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error }
+}
+
+async function waitUntil(condition: () => boolean | Promise<boolean>, limitMs: number): Promise<boolean> {
+  for (let waited = 0; ; waited += 100) {
+    if (await condition()) return true
+    if (waited >= limitMs) return false
+    await delay(100)
+  }
+}
+
+/**
+ * Stops a server, then proves it stopped before anything else starts. Every process of its group (POSIX) or its tree
+ * (Windows) must have ended: SIGTERM, then SIGKILL after 10 s, then 5 s more. Its port must no longer accept
+ * connections within 10 s. If either cannot be proved, the run fails, and the error shows the lane's processes and the
+ * port's holder.
+ */
+async function stopServer(child: ChildProcess | null, port: number, what: string): Promise<void> {
+  if (!child || child.pid === undefined) return
+  const pgid = child.pid
+  if (serverGroups.has(pgid)) {
+    // Even when the group's leader (npm or next) has exited: its descendants may not have.
+    signalGroup(pgid, 'SIGTERM')
+    if (!await waitUntil(() => !groupAlive(pgid), 10_000)) {
+      signalGroup(pgid, 'SIGKILL')
+      if (!await waitUntil(() => !groupAlive(pgid), 5_000)) throw new Error(`${what} did not stop: its process group ${pgid} survived SIGTERM and SIGKILL\n${laneState().join('\n')}`)
+    }
+    serverGroups.delete(pgid)
+  } else await stopProcess(child)
+  if (!await waitUntil(() => child.exitCode !== null || child.signalCode !== null, 5_000)) throw new Error(`${what} did not exit (process ${pgid})\n${laneState().join('\n')}`)
+  if (!await waitUntil(async () => !await portOccupied(port), 10_000)) throw new Error(`${what} stopped, but 127.0.0.1:${port} still accepts connections\n${laneState().join('\n')}`)
+  proof.push(`${what} stopped: ${process.platform === 'win32' ? 'it exited (taskkill /T /F on its process tree)' : `every process of its group ${pgid} ended`}, 127.0.0.1:${port} closed`)
+}
+
+/** What the run's logs and diagnostics must never show: its secrets and its local folders (scripts/e2e-diagnostics.ts). */
+function diagnosticsContext(): DiagnosticsContext {
+  return {
+    secrets: [...Object.values(secrets), ...state.runtimeSecrets].filter(Boolean),
+    folders: [
+      { path: root, label: '<checkout>' },
+      ...(state.work ? [{ path: state.work, label: '<run folder>' }] : []),
+      { path: os.tmpdir(), label: '<tmp>' },
+      { path: os.homedir(), label: '<home>' },
+    ],
+  }
+}
+
+/** The lane's processes and the holders of its ports, sanitized (Linux; elsewhere one line says the table was not read). */
+function laneState(): string[] {
+  return processState({ self: process.pid, groups: [...serverGroups], ports: [options.port, options.storefrontPort] }).map((line) => sanitizeDiagnostics(line, diagnosticsContext()))
+}
+
 /** Step 6: with its database paused, the Manager must not become ready (src/instrumentation.ts, the readiness rule). */
 async function startupProbe(managerPassword: string, media: string, storefrontPassword: string): Promise<void> {
   if (docker(['pause', container]).status !== 0) throw new Error('docker pause failed')
@@ -529,8 +601,10 @@ async function startupProbe(managerPassword: string, media: string, storefrontPa
       throw error
     }
   }
-  const child = startManager(managerEnvironment(managerPassword, media), 'manager-startup-probe.log')
+  let started: ChildProcess | null = null
   try {
+    const child = await startManager(managerEnvironment(managerPassword, media), 'manager-startup-probe.log')
+    started = child
     const exited = once(child, 'exit').then(([code, signal]) => ({ code, signal }))
     const readiness = waitForV3Manager(base, { limitMs: 240_000, stopped: () => child.exitCode !== null || state.interrupted })
     const outcome = await readiness
@@ -540,9 +614,10 @@ async function startupProbe(managerPassword: string, media: string, storefrontPa
     proof.push(`startup refusal (${managerServer()}): database paused → ${described}; never ready`)
     log(`startup refusal probe: ${described}`)
   } finally {
-    await stopProcess(child)
-    if (docker(['unpause', container]).status !== 0) throw new Error('docker unpause failed')
-    state.paused = false
+    try { await stopServer(started, options.port, 'the start-up probe\'s Manager') } finally {
+      if (docker(['unpause', container]).status !== 0) throw new Error('docker unpause failed')
+      state.paused = false
+    }
   }
   // The server answers again before the real start.
   for (let tries = 0; ; tries++) {
@@ -570,18 +645,17 @@ async function identityProbes(managerPassword: string, storefrontPassword: strin
     for (const probe of probes) {
       interrupted()
       const logName = `manager-identity-probe-${probe.name}.log`
-      const child = startManager({ ...managerEnvironment(managerPassword, media), DJS_DATABASE_URI: probe.uri }, logName)
+      const child = await startManager({ ...managerEnvironment(managerPassword, media), DJS_DATABASE_URI: probe.uri }, logName)
       let described: string
       try {
         const outcome = await waitForV3Manager(base, { limitMs: 240_000, stopped: () => child.exitCode !== null || state.interrupted })
         interrupted()
         if (outcome.kind === 'ready') throw new Error(`the Manager became ready as ${probe.what}`)
         described = outcome.kind === 'refused' ? `not ready: login page ${outcome.page}, sign-in probe ${outcome.probe ?? 'no answer'}` : child.exitCode !== null ? `${managerServer()} exited (${child.exitCode})` : `not ready (${outcome.kind})`
-      } finally { await stopProcess(child) }
+      } finally { await stopServer(child, options.port, `the identity probe's Manager (${probe.name})`) }
       if (!readFileSync(path.join(logDirectory, logName), 'utf8').includes('Manager start-up refused')) throw new Error(`the Manager did not log its start-up refusal as ${probe.what}; see ${path.relative(root, logDirectory)}`)
       proof.push(`startup refusal (${managerServer()}): ${probe.what} → ${described}, « Manager start-up refused » logged; never ready`)
       log(`identity probe (${probe.name}): refused`)
-      for (let tries = 0; tries < 40 && await portOccupied(options.port); tries++) await delay(250)
     }
   } finally {
     const dropper = await open(superuserUri('djs_test'))
@@ -666,7 +740,7 @@ async function cleanup(): Promise<string[]> {
   if (state.containerCreated && !state.paused) recordSkew('at the end', await clockSkew())
   if (state.storefront) {
     // The storefront first; its login must then hold no connection (the shutdown released them).
-    await stopProcess(state.storefront).catch(() => problems.push('the storefront did not stop'))
+    await stopServer(state.storefront, options.storefrontPort, 'the storefront').catch((error: unknown) => problems.push(error instanceof Error ? error.message : 'the storefront did not stop'))
     if (state.containerCreated && !state.paused) {
       let left = -1
       for (let tries = 0; tries < 50; tries++) { left = await storefrontConnections().catch(() => -1); if (left === 0) break; await delay(200) }
@@ -674,7 +748,14 @@ async function cleanup(): Promise<string[]> {
       else problems.push(`djs_v3_storefront still holds ${left} connection(s) after the storefront stopped`)
     }
   }
-  await stopProcess(state.manager).catch(() => problems.push('the Manager did not stop'))
+  await stopServer(state.manager, options.port, 'the Manager').catch((error: unknown) => problems.push(error instanceof Error ? error.message : 'the Manager did not stop'))
+  // A server whose stop failed during a probe: its group is still recorded. It is killed here and reported.
+  for (const pgid of [...serverGroups]) {
+    signalGroup(pgid, 'SIGKILL')
+    const gone = await waitUntil(() => !groupAlive(pgid), 5_000)
+    if (gone) serverGroups.delete(pgid)
+    problems.push(`a server's process group (${pgid}) was still running at the end; ${gone ? 'killed' : 'it survived SIGKILL'}`)
+  }
   if (state.containerCreated) {
     const label = docker(['inspect', '--type', 'container', '--format', '{{index .Config.Labels "djs.v3-e2e-run"}}', container])
     if (label.status === 0 && (label.stdout ?? '').trim() === run) {
@@ -711,6 +792,39 @@ async function cleanup(): Promise<string[]> {
   return problems
 }
 
+/**
+ * After a failed run, these go to artifacts/v3-e2e-diagnostics/<run>/, sanitized and checked
+ * (scripts/e2e-diagnostics.ts):
+ * - the logs the cleanup kept;
+ * - the lane's state at the failure;
+ * - when Playwright ran, its JSON results and the failed tests' error contexts.
+ * CI checks that folder again before it uploads it (scripts/check-e2e-diagnostics.ts). The end of each exported log is
+ * printed too, so that the job log keeps it if the upload is refused.
+ */
+function writeDiagnostics(atFailure: readonly string[]): void {
+  const sources: DiagnosticsSource[] = [{ name: 'lane-state-at-failure.txt', text: `${atFailure.join('\n')}\n` }]
+  if (existsSync(logDirectory)) for (const file of readdirSync(logDirectory).sort()) sources.push({ name: file, file: path.join(logDirectory, file) })
+  const results = path.join(root, 'test-results', 'v3-e2e')
+  // Only this run's results: Playwright empties its output folder when it starts.
+  if (state.playwright && existsSync(results)) {
+    for (const entry of readdirSync(results, { withFileTypes: true })) {
+      if (entry.isFile() && entry.name === 'results.json') sources.push({ name: 'playwright-results.json', file: path.join(results, entry.name) })
+      else if (entry.isDirectory() && existsSync(path.join(results, entry.name, 'error-context.md'))) {
+        sources.push({ name: `playwright-${entry.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 100)}-error-context.md`, file: path.join(results, entry.name, 'error-context.md') })
+      }
+    }
+  }
+  const destination = path.join(root, 'artifacts', 'v3-e2e-diagnostics', run)
+  const result = exportDiagnostics(sources, destination, diagnosticsContext())
+  const withheld = result.withheld.map((entry) => `${entry.name} (${entry.reasons.join(', ')})`)
+  log(`diagnostics: ${path.relative(root, destination)}: ${result.exported.length} file(s) exported${withheld.length ? `; withheld: ${withheld.join('; ')}` : ''}`)
+  for (const name of result.exported.filter((each) => each.endsWith('.log'))) {
+    const lines = readFileSync(path.join(destination, name), 'utf8').trimEnd().split('\n').slice(-15)
+    log(`end of ${name} (sanitized):`)
+    for (const line of lines) console.log(`  | ${line}`)
+  }
+}
+
 let exitCode = 1
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGBREAK'] as const) process.on(signal, () => { state.interrupted = true })
 try {
@@ -743,7 +857,7 @@ try {
     await liveStoreFixture()
   }
   interrupted()
-  state.manager = startManager(managerEnvironment(managerPassword, media), 'manager.log')
+  state.manager = await startManager(managerEnvironment(managerPassword, media), 'manager.log')
   const readiness = await waitForV3Manager(base, { limitMs: 900_000, stopped: () => state.manager?.exitCode !== null || state.interrupted })
   if (readiness.kind !== 'ready') throw new Error(`the Manager is not ready (${readiness.kind === 'refused' ? `login page ${readiness.page}, sign-in probe ${readiness.probe ?? 'no answer'}` : readiness.kind}); see ${path.relative(root, logDirectory)}`)
   proof.push(`Manager: ${options.managerProduction ? 'npm start (scripts/start.mjs, then next start) of the production build, NODE_ENV=production, DJS_LOCAL_PRODUCTION_WRITES=1,' : 'next dev'} on ${base} as djs_v3_manager (DJS_DATABASE_AUTHORITY=v3), ready (login 200, sign-in probe 401); no writer, issuer, installer or superuser setting`)
@@ -754,7 +868,7 @@ try {
   if (options.storefront) {
     // `npm start` of the storefront, as djs_v3_storefront only; ready when /fr and /ar serve the V3 catalogue.
     const before = await storefrontConnections()
-    state.storefront = startStorefront(storefrontPassword, media, 'storefront.log', options.storeMode === 'live' ? LIVE_ENVIRONMENT : {})
+    state.storefront = await startStorefront(storefrontPassword, media, 'storefront.log', options.storeMode === 'live' ? LIVE_ENVIRONMENT : {})
     const ready = await waitForV3Storefront(storefrontBase, { limitMs: 300_000, stopped: () => state.storefront?.exitCode !== null || state.interrupted })
     if (ready.kind !== 'ready') throw new Error(`the storefront is not ready (${ready.kind === 'refused' ? `/fr ${ready.fr ?? 'no answer'}, /ar ${ready.ar ?? 'no answer'}` : ready.kind}); see ${path.relative(root, logDirectory)}`)
     const startLog = readFileSync(path.join(logDirectory, 'storefront.log'), 'utf8')
@@ -769,10 +883,14 @@ try {
   exitCode = error instanceof V3Refusal && !state.containerCreated ? 2 : 1
   console.error(`${tool}: ${error instanceof V3Refusal ? 'REFUSED' : 'FAILED'}: ${error instanceof Error ? error.message : 'unexpected error'}`)
 } finally {
+  // The lane's processes and ports when the run failed, before the cleanup ends them.
+  const atFailure = exitCode !== 0 ? laneState() : []
+  for (const line of atFailure) console.error(`${tool}: at the failure: ${line}`)
   const problems = await cleanup()
   for (const line of proof) log(`checked: ${line}`)
   for (const line of problems) log(`PROBLEM: ${line}`)
   if (problems.length && exitCode === 0) exitCode = 1
+  if (exitCode !== 0) writeDiagnostics(atFailure)
   log(`logs: ${existsSync(logDirectory) ? path.relative(root, logDirectory) : 'none'}; exit ${exitCode}`)
 }
 process.exit(exitCode)
